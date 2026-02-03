@@ -236,7 +236,7 @@ npm run build
 
 ## 📝 Credits
 
-- **Design & Development**: Rohit Shaw
+- **Design & Development**: Rohit K Shaw
 - **For**: Silve (মিষ্টি দই)
 - **Icons**: Lucide React
 - **Fonts**: Google Fonts

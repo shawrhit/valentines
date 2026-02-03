@@ -10,7 +10,7 @@ export const content = {
     tagline: "For You, My Misti Doi",
     heading: {
       line1: "Happy",
-      line2: "Valentine's",
+      line2: "Valentine's", 
       line3: "Day, Love",
     },
     description:

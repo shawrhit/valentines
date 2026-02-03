@@ -3,14 +3,19 @@ import { createClient } from '@supabase/supabase-js';
 import { Heart, ArrowRight, X, Play, Pause, Volume2 } from 'lucide-react';
 import { content } from './content';
 
+/**
+ * Supabase client configuration
+ * Used for storing and retrieving wishes in the Digital Wish Jar
+ */
 const supabaseUrl = 'https://btaybuyzqtgbqvkwluwy.supabase.co';
 const supabaseAnonKey = 'sb_publishable_syqfVzHNqwiQbGzmmFTf7w_aIKTN0lI';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-
-// --- NEW COMPONENTS (From V2) ---
-
-// 1. The "Will You Be My Valentine" Popup
+/**
+ * ValentinePopup Component
+ * Initial interactive modal with playful "evasive No button" that moves on hover
+ * @param {Function} onYes - Callback when user clicks "YES!" button
+ */
 const ValentinePopup = ({ onYes }) => {
   const [noBtnPos, setNoBtnPos] = useState({});
   
@@ -22,33 +27,32 @@ const ValentinePopup = ({ onYes }) => {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFC2D1] p-4 text-center">
-      <div className="bg-white p-12 rounded-[3rem] shadow-[0_20px_50px_rgba(208,0,0,0.3)] max-w-lg w-full border-4 border-white ring-4 ring-[#FF4D6D]/30 relative overflow-hidden">
-        {/* Decorative elements */}
+      <div className="bg-white p-8 sm:p-12 rounded-[2rem] sm:rounded-[3rem] shadow-[0_20px_50px_rgba(208,0,0,0.3)] max-w-lg w-full border-4 border-white ring-4 ring-[#FF4D6D]/30 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-4 bg-stripes-red opacity-20"></div>
         
-        <div className="text-6xl mb-6 animate-bounce">💌</div>
-        <h1 className="font-serif text-5xl text-[#D00000] mb-8 leading-tight">
+        <div className="text-5xl sm:text-6xl mb-4 sm:mb-6 animate-bounce">💌</div>
+        <h1 className="font-serif text-3xl sm:text-5xl text-[#D00000] mb-6 sm:mb-8 leading-tight">
           Will you be my <br/><span className="italic text-[#FF4D6D]">Valentine?</span>
         </h1>
         
-        <div className="flex gap-8 justify-center items-center relative h-20">
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center relative min-h-[80px] sm:h-20">
           <button 
             onClick={onYes}
-            className="bg-[#D00000] text-white text-xl font-bold px-10 py-4 rounded-full shadow-lg hover:bg-[#9B2226] hover:scale-110 transition-all transform active:scale-95 z-10"
+            className="bg-[#D00000] text-white text-lg sm:text-xl font-bold px-8 sm:px-10 py-3 sm:py-4 rounded-full shadow-lg hover:bg-[#9B2226] hover:scale-110 transition-all transform active:scale-95 z-10 w-full sm:w-auto"
           >
             YES! 💖
           </button>
           
           <button
             onMouseEnter={moveButton}
-            onClick={moveButton} // For mobile touch
+            onClick={moveButton}
             style={noBtnPos}
-            className="bg-[#FFE5EC] text-[#D00000] text-xl font-bold px-10 py-4 rounded-full shadow-md hover:bg-[#FFB3C1] transition-colors z-20"
+            className="bg-[#FFE5EC] text-[#D00000] text-lg sm:text-xl font-bold px-8 sm:px-10 py-3 sm:py-4 rounded-full shadow-md hover:bg-[#FFB3C1] transition-colors z-20 w-full sm:w-auto"
           >
             No 😢
           </button>
         </div>
-        <p className="mt-8 text-sm text-[#D00000]/60 font-sans font-medium">
+        <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-[#D00000]/60 font-sans font-medium">
           (Warning: The 'No' button is very slippery)
         </p>
       </div>
@@ -56,7 +60,10 @@ const ValentinePopup = ({ onYes }) => {
   );
 };
 
-// 2. Yay Popup After Yes
+/**
+ * YayConfetti Component
+ * Creates 320 animated confetti particles that burst from bottom edges
+ */
 const YayConfetti = () => (
   <div className="pointer-events-none fixed inset-0 z-[130] overflow-hidden">
     {[...Array(320)].map((_, i) => {
@@ -68,7 +75,7 @@ const YayConfetti = () => (
       const duration = Math.random() * 1.8 + 2.0;
       const rotate = Math.random() * 360;
       const tx = side === 'left' ? Math.random() * 520 + 180 : -(Math.random() * 520 + 180);
-      const ty = -(Math.random() * 520 + 260); // shoot upward
+      const ty = -(Math.random() * 520 + 260);
       const size = Math.random() * 8 + 6;
       const color = colors[Math.floor(Math.random() * colors.length)];
 
@@ -94,13 +101,19 @@ const YayConfetti = () => (
   </div>
 );
 
+/**
+ * YayPopup Component
+ * Celebration modal displayed after user clicks "YES!"
+ * Shows animated GIF with confetti burst effect
+ * @param {Function} onClose - Callback to dismiss the modal
+ */
 const YayPopup = ({ onClose }) => (
   <div
     className="fixed inset-0 z-[120] flex items-center justify-center bg-black/40 p-4"
     onClick={onClose}
   >
     <div
-      className="relative w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl"
+      className="relative w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 text-center shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <style>{`
@@ -124,14 +137,14 @@ const YayPopup = ({ onClose }) => (
       </button>
       <img
         src="/images/yay-kitty.gif"
-        alt="Yay"
-        className="mx-auto mb-6 h-[391px] w-[220px] rounded-2xl object-contain"
+        alt="Celebration"
+        className="mx-auto mb-4 sm:mb-6 h-[300px] sm:h-[391px] w-auto rounded-2xl object-contain"
       />
-      <h2 className="font-serif text-4xl text-[#D00000]">Yayyyy!</h2>
-      <p className="mt-3 text-[#590D22]">You made my day 💖</p>
+      <h2 className="font-serif text-3xl sm:text-4xl text-[#D00000]">Yayyyy!</h2>
+      <p className="mt-2 sm:mt-3 text-sm sm:text-base text-[#590D22]">You made my day 💖</p>
       <button
         onClick={onClose}
-        className="mt-6 rounded-full bg-[#D00000] px-8 py-3 font-bold text-white shadow-lg hover:bg-[#9B2226]"
+        className="mt-4 sm:mt-6 rounded-full bg-[#D00000] px-6 sm:px-8 py-2 sm:py-3 text-sm sm:text-base font-bold text-white shadow-lg hover:bg-[#9B2226]"
       >
         Continue
       </button>
@@ -139,27 +152,32 @@ const YayPopup = ({ onClose }) => (
   </div>
 );
 
-// 3. Confetti Effect (removed)
-
-// --- ORIGINAL COMPONENTS (From V1) ---
-
-// 3. The "Floating 3D-ish" Icon Component
+/**
+ * FloatingIcon Component
+ * Animated emoji with floating animation
+ * @param {String} emoji - Emoji character to display
+ * @param {Number} delay - Animation delay in seconds
+ * @param {String} className - Additional CSS classes
+ */
 const FloatingIcon = ({ emoji, delay = 0, className }) => (
   <div 
-    className={`absolute animate-float text-6xl filter drop-shadow-xl ${className}`}
+    className={`absolute animate-float text-4xl sm:text-6xl filter drop-shadow-xl ${className}`}
     style={{ animationDelay: `${delay}s` }}
   >
     {emoji}
   </div>
 );
 
-// 4. The Concentric Heart Timer
-const LoveTimer = () => {
+/**
+ * LoveTimer Component
+ * Displays time elapsed since a specific date with concentric circle background
+ * Shows days, total hours, and estimated heartbeats
+ */
+const LoveTimer = ({ isDarkMode = true }) => {
   const [time, setTime] = useState({ days: 0, hours: 0, heartbeats: 0 });
 
   useEffect(() => {
-    // START DATES
-    const startDate = new Date('2025-05-25T00:00:00'); 
+    const startDate = new Date('2025-05-25T00:00:00');
 
     const interval = setInterval(() => {
       const now = new Date();
@@ -178,7 +196,6 @@ const LoveTimer = () => {
 
   return (
     <div className="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden flex flex-col items-center justify-center text-center">
-      {/* Concentric Circles Background */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-50">
         <div className="w-[1000px] h-[1000px] rounded-full border-[35px] border-[#FF4D6D] scale-175"></div>
         <div className="absolute w-[900px] h-[900px] rounded-full border-[35px] border-[#FFC2D1] scale-160"></div>
@@ -195,9 +212,13 @@ const LoveTimer = () => {
         <div className="text-[110px] sm:text-[130px] md:text-[150px] leading-none filter drop-shadow-2xl">❤️</div>
       </div>
       
-      <div className="relative z-10 mt-8 font-serif text-[#D00000]">
+      <div className={`relative z-10 mt-8 font-serif ${
+        isDarkMode ? 'text-[#FFE5EC]' : 'text-[#D00000]'
+      }`}>
         <h2 className="text-3xl sm:text-4xl md:text-6xl mb-4">I Have Known You For</h2>
-        <div className="flex flex-col md:flex-row gap-6 md:gap-10 justify-center items-center text-[#9B2226]">
+        <div className={`flex flex-col md:flex-row gap-6 md:gap-10 justify-center items-center ${
+          isDarkMode ? 'text-[#FFC2D1]' : 'text-[#9B2226]'
+        }`}>
           <div className="flex flex-col items-center">
             <span className="text-xs sm:text-sm md:text-base uppercase tracking-wide">Days</span>
             <span className="text-3xl sm:text-4xl md:text-6xl font-bold">{time.days}</span>
@@ -216,7 +237,14 @@ const LoveTimer = () => {
   );
 };
 
-// 5. Photo Card
+/**
+ * PhotoCard Component
+ * Polaroid-style photo card with tape effect and caption
+ * @param {String} src - Image source URL
+ * @param {String} caption - Photo caption text
+ * @param {Number} rotation - Rotation angle in degrees
+ * @param {String} captionFont - Font class for caption
+ */
 const PhotoCard = ({ src, caption, rotation = 0, captionFont = 'font-handwriting' }) => (
   <div 
     className="relative group bg-white p-3 pb-12 shadow-xl transition-transform duration-300 hover:z-20 hover:scale-105"
@@ -224,27 +252,30 @@ const PhotoCard = ({ src, caption, rotation = 0, captionFont = 'font-handwriting
   >
     <div className="w-64 h-64 bg-gray-200 overflow-hidden relative">
       <img src={src} alt={caption} className="w-full h-full object-cover" />
-      {/* Glossy overlay effect */}
       <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none"></div>
     </div>
     <p className={`absolute bottom-1 left-0 right-0 text-center ${captionFont} text-2xl text-gray-700`}>
       {caption}
     </p>
-    {/* Tape effect */}
     <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/50 backdrop-blur-sm shadow-sm rotate-2"></div>
   </div>
 );
 
-// 6. Enhanced Record Player Music Component
+/**
+ * MusicPlayer Component
+ * Modern music player with album art, waveform progress, and "up next" queue
+ * Features event-driven state management to sync UI with audio element
+ * Supports song navigation with preserved playback state
+ */
 const MusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentSong, setCurrentSong] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [volume, setVolume] = useState(0.7);
   const audioRef = useRef(null);
-  const diskRef = useRef(null);
   
   const songs = content.music.songs;
   
-  // Parse "Artist;Song" format
   const parseArtistAndSong = (nameStr) => {
     const [artist, song] = nameStr.split(';');
     return { artist: artist || 'Unknown', song: song || 'Unknown' };
@@ -264,17 +295,30 @@ const MusicPlayer = () => {
   
   const nextSong = () => {
     const next = (currentSong + 1) % songs.length;
-    console.log(`Advancing from song ${currentSong + 1} to ${next + 1}`);
     setCurrentSong(next);
   };
   
   const prevSong = () => {
     const prev = (currentSong - 1 + songs.length) % songs.length;
-    console.log(`Going back from song ${currentSong + 1} to ${prev + 1}`);
     setCurrentSong(prev);
   };
   
-  // Handle audio source when song changes
+  const handleProgressChange = (e) => {
+    const newProgress = parseFloat(e.target.value);
+    setProgress(newProgress);
+    if (audioRef.current) {
+      audioRef.current.currentTime = (newProgress / 100) * audioRef.current.duration;
+    }
+  };
+  
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    setVolume(newVolume);
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume;
+    }
+  };
+  
   useEffect(() => {
     if (audioRef.current) {
       const wasPlaying = isPlaying;
@@ -285,131 +329,165 @@ const MusicPlayer = () => {
     }
   }, [currentSong]);
   
-  // Sync isPlaying state with actual audio state
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
     
+    audio.volume = volume;
+    
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
+    const handleTimeUpdate = () => {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      setProgress(progress || 0);
+    };
     
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
+    audio.addEventListener('timeupdate', handleTimeUpdate);
     
     return () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
     };
-  }, []);
+  }, [volume]);
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
-      <div className="bg-gradient-to-br from-[#590D22] to-[#800F2F] rounded-3xl shadow-2xl border-4 border-[#FF4D6D] p-3 md:p-6 md:max-w-xs">
-        {/* Record Player */}
-        <div className="relative mb-2 md:mb-4 flex justify-center">
-          <div 
-            ref={diskRef}
-            className="w-16 h-16 md:w-32 md:h-32 rounded-full bg-black border-4 md:border-8 border-[#D00000] shadow-xl relative overflow-hidden animate-spin-slow"
-            style={{ animationPlayState: isPlaying ? 'running' : 'paused' }}
-          >
-            {/* Album Cover Image */}
-            <img 
-              src={songs[currentSong].cover} 
-              alt="Album Cover"
-              className="absolute inset-0 w-full h-full object-cover object-center z-0"
-              loading="eager"
-              crossOrigin="anonymous"
-              onLoad={(e) => {
-                console.log('Cover loaded successfully:', songs[currentSong].cover);
-                e.target.style.opacity = '1';
-              }}
-              onError={(e) => {
-                console.error('Cover failed to load:', songs[currentSong].cover);
-                console.error('Full path attempted:', e.target.src);
-                // Only set placeholder once to prevent infinite loop
-                if (!e.target.src.includes('placeholder')) {
-                  e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"%3E%3Crect fill="%23D00000" width="1000" height="1000"/%3E%3Ctext fill="white" font-size="60" font-family="Arial" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3ENo Cover%3C/text%3E%3C/svg%3E';
-                }
-              }}
-              style={{ opacity: 1 }}
-            />
-            {/* Center hole */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-              <div className="w-4 h-4 md:w-8 md:h-8 rounded-full bg-[#FFE5EC] border-2 border-[#FF4D6D]"></div>
+    <div className="fixed bottom-4 right-4 z-50 w-[240px] sm:w-[260px]">
+      <div className="bg-gradient-to-br from-[#590D22] to-[#800F2F] rounded-2xl shadow-2xl p-3 backdrop-blur-lg border-2 border-[#9B2226]">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="relative flex-shrink-0 -ml+1">
+            <div className="w-20 h-20 rounded-full bg-white shadow-xl overflow-hidden ring-2 ring-[#FF4D6D]">
+              <img 
+                src={songs[currentSong].cover} 
+                alt="Album Cover"
+                className="w-full h-full object-cover animate-spin-slow"
+                style={{ animationPlayState: isPlaying ? 'running' : 'paused' }}
+                loading="eager"
+                crossOrigin="anonymous"
+                onError={(e) => {
+                  if (!e.target.src.includes('placeholder')) {
+                    e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"%3E%3Crect fill="%23D00000" width="1000" height="1000"/%3E%3Ctext fill="white" font-size="60" font-family="Arial" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3ENo Cover%3C/text%3E%3C/svg%3E';
+                  }
+                }}
+              />
             </div>
           </div>
-          {/* Needle */}
-          <div className={`absolute right-2 md:right-4 top-0 w-1 h-8 md:h-16 bg-[#FFE5EC] origin-bottom transition-transform duration-500 ${
-            isPlaying ? 'rotate-[-45deg]' : 'rotate-[-25deg]'
-          }`}>
-            <div className="w-2 h-2 md:w-3 md:h-3 bg-[#FF4D6D] rounded-full -ml-0.5 md:-ml-1 -mt-1"></div>
+          
+          <div className="flex-1 min-w-0">
+            <h3 className="text-white font-bold text-base truncate">{song}</h3>
+            <p className="text-[#FFC2D1] text-sm truncate">{artist}</p>
           </div>
         </div>
         
-        {/* Song Info - Hidden on mobile */}
-        <div className="hidden md:block text-center mb-4">
-          <p className="text-[#FFE5EC] font-bold text-sm truncate">{song}</p>
-          <p className="text-[#FFC2D1] text-xs truncate">{artist}</p>
+        <div className="mb-2 relative">
+          <svg className="w-full h-6" viewBox="0 0 300 30" preserveAspectRatio="none">
+            <path
+              d="M 0,15 Q 10,8 20,15 T 40,15 T 60,15 T 80,15 T 100,15 T 120,15 T 140,15 T 160,15 T 180,15 T 200,15 T 220,15 T 240,15 T 260,15 T 280,15 T 300,15"
+              stroke="#800F2F"
+              strokeWidth="2.5"
+              fill="none"
+            />
+            <path
+              d="M 0,15 Q 10,8 20,15 T 40,15 T 60,15 T 80,15 T 100,15 T 120,15 T 140,15 T 160,15 T 180,15 T 200,15 T 220,15 T 240,15 T 260,15 T 280,15 T 300,15"
+              stroke="url(#gradient)"
+              strokeWidth="2.5"
+              fill="none"
+              strokeDasharray="300"
+              strokeDashoffset={300 - (progress / 100) * 300}
+            />
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF4D6D" />
+                <stop offset="50%" stopColor="#FFC2D1" />
+                <stop offset="100%" stopColor="#FF8FA3" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div 
+            className="absolute top-1/2 w-2.5 h-2.5 bg-[#FFE5EC] rounded-full shadow-lg animate-bob"
+            style={{ 
+              left: `calc(${progress}% - 5px)`,
+              transform: 'translateY(-50%)'
+            }}
+          />
+          <input 
+            type="range" 
+            min="0" 
+            max="100" 
+            step="0.1"
+            value={progress}
+            onChange={handleProgressChange}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+          />
         </div>
         
-        {/* Controls */}
-        <div className="flex items-center justify-center gap-2 md:gap-3">
-          {songs.length > 1 && (
-            <>
-              <button 
-                onClick={prevSong}
-                className="bg-white/20 text-[#FFE5EC] p-2 rounded-full hover:bg-white/30 transition-all active:scale-95"
-                title="Previous Song"
-              >
-                <ArrowRight className="w-4 h-4 rotate-180" />
-              </button>
-              <button 
-                onClick={togglePlay}
-                className="bg-[#FF4D6D] text-white p-2 md:p-4 rounded-full hover:bg-[#D00000] transition-all hover:scale-110 active:scale-95 shadow-lg"
-              >
-                {isPlaying ? <Pause className="w-4 h-4 md:w-6 md:h-6" /> : <Play className="w-4 h-4 md:w-6 md:h-6 ml-0.5" />}
-              </button>
-              <button 
-                onClick={nextSong}
-                className="bg-white/20 text-[#FFE5EC] p-2 rounded-full hover:bg-white/30 transition-all active:scale-95"
-                title="Next Song"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </>
-          )}
-          {songs.length === 1 && (
-            <button 
-              onClick={togglePlay}
-              className="bg-[#FF4D6D] text-white p-2 md:p-4 rounded-full hover:bg-[#D00000] transition-all hover:scale-110 active:scale-95 shadow-lg"
-            >
-              {isPlaying ? <Pause className="w-4 h-4 md:w-6 md:h-6" /> : <Play className="w-4 h-4 md:w-6 md:h-6 ml-0.5" />}
-            </button>
-          )}
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <button 
+            onClick={prevSong}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#9B2226] text-[#FFC2D1] hover:bg-[#800F2F] transition-all active:scale-95 shadow-md"
+            title="Previous"
+          >
+            <ArrowRight className="w-5 h-5 rotate-180" />
+          </button>
+          
+          <button 
+            onClick={togglePlay}
+            className="w-12 h-12 flex items-center justify-center rounded-full bg-[#D00000] text-white hover:bg-[#FF4D6D] transition-all hover:scale-105 active:scale-95 shadow-lg"
+          >
+            {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
+          </button>
+          
+          <button 
+            onClick={nextSong}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#9B2226] text-[#FFC2D1] hover:bg-[#800F2F] transition-all active:scale-95 shadow-md"
+            title="Next"
+          >
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <Volume2 className="w-4 h-4 text-[#FFC2D1] flex-shrink-0" />
+          <input 
+            type="range" 
+            min="0" 
+            max="1" 
+            step="0.01"
+            value={volume}
+            onChange={handleVolumeChange}
+            className="flex-1 h-1 bg-[#800F2F] rounded-full appearance-none cursor-pointer"
+            style={{
+              background: `linear-gradient(to right, #FF4D6D 0%, #FF4D6D ${volume * 100}%, #800F2F ${volume * 100}%, #800F2F 100%)`
+            }}
+          />
+          <span className="text-[#FFC2D1] text-xs font-bold w-8 text-right">{Math.round(volume * 100)}%</span>
         </div>
       </div>
       
       <audio 
         ref={audioRef} 
         src={songs[currentSong].url}
-        onEnded={() => {
-          console.log('Song ended, playing next...');
-          nextSong();
-        }}
+        onEnded={() => nextSong()}
         onError={(e) => {
           console.error('Audio error:', e);
-          console.error('Failed to load:', songs[currentSong].url);
-          // Skip to next song if current fails
           setTimeout(() => nextSong(), 1000);
         }}
-        onLoadedData={() => console.log('Audio loaded:', songs[currentSong].url)}
         autoPlay
       />
     </div>
   );
 };
 
-// 8. Scratchable Inside Jokes Card Component
+/**
+ * JokeCard Component
+ * Scratchable card that reveals inside jokes/memories
+ * Uses HTML canvas for scratch-off effect
+ * @param {String} emoji - Emoji to display
+ * @param {String} title - Card title
+ * @param {String} description - Card description text
+ */
 const JokeCard = ({ emoji, title, description }) => {
   const [isScratched, setIsScratched] = useState(false);
   const [isScratching, setIsScratching] = useState(false);
@@ -471,7 +549,6 @@ const JokeCard = ({ emoji, title, description }) => {
     ctx.arc(x, y, 20, 0, Math.PI * 2);
     ctx.fill();
     
-    // Check if scratched enough (more sensitive - reveal after 3-4 scratches)
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const pixels = imageData.data;
     let transparent = 0;
@@ -509,7 +586,10 @@ const JokeCard = ({ emoji, title, description }) => {
   );
 };
 
-// 9. Floating Hearts Background Effect
+/**
+ * FloatingHearts Component
+ * Decorative floating heart emojis in background
+ */
 const FloatingHearts = () => (
   <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
     {[...Array(15)].map((_, i) => (
@@ -529,27 +609,27 @@ const FloatingHearts = () => (
   </div>
 );
 
-// 10. Fairy Lights Component
+/**
+ * FairyLights Component
+ * Decorative string lights animation at the top of sections
+ */
 const FairyLights = () => (
   <div className="absolute top-0 left-0 right-0 h-20 pointer-events-none z-10">
     <svg className="w-full h-full" viewBox="0 0 1200 100" preserveAspectRatio="none">
-      {/* Wire */}
       <path d="M0,50 Q150,30 300,50 T600,50 T900,50 T1200,50" stroke="#9B2226" strokeWidth="2" fill="none" opacity="0.3" />
       
-      {/* Lights */}
       {[...Array(12)].map((_, i) => {
         const x = i * 100 + 50;
         const y = 50 + (i % 2 === 0 ? -20 : 20) * Math.sin(i);
         
         return (
           <g key={i}>
-            {/* Warm Glow */}
             <circle 
               cx={x} 
               cy={y} 
               r="12" 
               fill="#FFD700" 
-              opacity="0.le4"
+              opacity="0.4"
               className="animate-pulse"
               style={{ animationDelay: `${i * 0.2}s` }}
             />
@@ -562,7 +642,6 @@ const FairyLights = () => (
               className="animate-pulse"
               style={{ animationDelay: `${i * 0.2}s` }}
             />
-            {/* Bulb */}
             <circle 
               cx={x} 
               cy={y} 
@@ -578,9 +657,14 @@ const FairyLights = () => (
   </div>
 );
 
+/**
+ * Main App Component
+ * Valentine's Day interactive website with multiple sections
+ */
 export default function App() {
   const [started, setStarted] = useState(false);
   const [showYay, setShowYay] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
   const [wishInput, setWishInput] = useState('');
   const [wishes, setWishes] = useState([]);
   const [isWishLoading, setIsWishLoading] = useState(true);
@@ -629,7 +713,6 @@ export default function App() {
     setShowYay(true);
   };
 
-
   if (!started) return (
     <>
       <style>{`
@@ -657,7 +740,11 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FFC2D1] overflow-x-hidden font-sans selection:bg-[#FF4D6D] selection:text-white">
+    <div className={`min-h-screen overflow-x-hidden font-sans selection:bg-[#FF4D6D] selection:text-white transition-colors duration-500 ${
+      isDarkMode 
+        ? 'bg-gradient-to-b from-[#590D22] to-[#800F2F]' 
+        : 'bg-[#FFC2D1]'
+    }`}>
       {/* Import Fonts & Styles (Merged V1 + Popup styles) */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:wght@400;700&family=Gloria+Hallelujah&family=The+Girl+Next+Door&display=swap');
@@ -670,6 +757,12 @@ export default function App() {
           50% { transform: translateY(-20px) rotate(5deg); }
         }
         .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        @keyframes bob {
+          0%, 100% { transform: translateY(-50%) translateX(0); }
+          50% { transform: translateY(-50%) translateX(0) translateY(-1px); }
+        }
+        .animate-bob { animation: bob 2s ease-in-out infinite; }
         
         @keyframes pulse-slow {
           0%, 100% { transform: scale(1); }
@@ -716,29 +809,52 @@ export default function App() {
       {showYay && <YayPopup onClose={() => setShowYay(false)} />}
       <FloatingHearts />
       <MusicPlayer />
+      
+      {/* Theme Toggle Button */}
+      <button
+        onClick={() => setIsDarkMode(!isDarkMode)}
+        className={`fixed top-4 right-4 z-50 p-3 rounded-full shadow-lg transition-all hover:scale-110 active:scale-95 ${
+          isDarkMode
+            ? 'bg-[#FFE5EC] text-[#590D22]'
+            : 'bg-[#590D22] text-[#FFE5EC]'
+        }`}
+        title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      >
+        {isDarkMode ? '☀️' : '🌙'}
+      </button>
 
       {/* --- NAVBAR --- */}
       <nav className="px-4 md:px-8 py-4 md:py-6 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-0 mb-4 text-center md:text-left">
-          <div className="flex items-center gap-2 text-[#D00000]">
+          <div className={`flex items-center gap-2 ${
+            isDarkMode ? 'text-[#FFC2D1]' : 'text-[#D00000]'
+          }`}>
             <span className="font-serif text-lg md:text-xl">for you,</span>
             <span className="font-serif text-lg md:text-xl">misti doi</span>
           </div>
-          <button className="font-serif text-sm sm:text-base md:text-xl text-[#D00000] hover:text-[#9B2226]">
+          <button className={`font-serif text-sm sm:text-base md:text-xl transition-colors ${
+            isDarkMode ? 'text-[#FFC2D1] hover:text-[#FFE5EC]' : 'text-[#D00000] hover:text-[#9B2226]'
+          }`}>
             shaws love leter to silve
           </button>
         </div>
-        <div className="h-[2px] w-full bg-[#D00000]"></div>
+        <div className={`h-[2px] w-full ${
+          isDarkMode ? 'bg-[#FF4D6D]' : 'bg-[#D00000]'
+        }`}></div>
       </nav>
 
       {/* --- HERO SECTION --- */}
       <header className="relative max-w-7xl mx-auto px-4 md:px-6 pt-8 sm:pt-10 md:pt-16 pb-12 sm:pb-16 md:pb-24 text-center">
-        <h1 className="font-serif text-4xl sm:text-5xl md:text-8xl text-[#D00000] leading-tight mb-3 sm:mb-4 md:mb-6">
+        <h1 className={`font-serif text-4xl sm:text-5xl md:text-8xl leading-tight mb-3 sm:mb-4 md:mb-6 ${
+          isDarkMode ? 'text-[#FFE5EC]' : 'text-[#D00000]'
+        }`}>
           {content.hero.heading.line1} <br/>
-          <span className="text-white drop-shadow-[0_4px_0_rgba(208,0,0,0.5)]">{content.hero.heading.line2}</span> <br/>
+          <span className={isDarkMode ? 'text-[#FF4D6D] drop-shadow-[0_4px_0_rgba(255,77,109,0.5)]' : 'text-white drop-shadow-[0_4px_0_rgba(208,0,0,0.5)]'}>{content.hero.heading.line2}</span> <br/>
           {content.hero.heading.line3}
         </h1>
-        <p className="text-sm sm:text-base md:text-xl text-[#D00000] font-medium">
+        <p className={`text-sm sm:text-base md:text-xl font-medium ${
+          isDarkMode ? 'text-[#FFC2D1]' : 'text-[#D00000]'
+        }`}>
           {content.hero.description}
         </p>
 
@@ -765,8 +881,10 @@ export default function App() {
       </header>
 
       {/* --- TIMER SECTION --- */}
-      <section className="bg-[#FF8FA3] py-16 md:py-24 relative overflow-hidden">
-        <LoveTimer />
+      <section className={`py-16 md:py-24 relative overflow-hidden ${
+        isDarkMode ? 'bg-[#800F2F]' : 'bg-[#FF8FA3]'
+      }`}>
+        <LoveTimer isDarkMode={isDarkMode} />
         <div className="absolute bottom-10 left-0 right-0 text-center text-white/80 font-serif text-xl">
         </div>
       </section>
@@ -777,11 +895,15 @@ export default function App() {
         {/* Block 1: Love Coupon Section */}
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="md:w-1/2 space-y-6">
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] leading-tight">
+            <h2 className={`font-serif text-4xl sm:text-5xl md:text-7xl leading-tight ${
+              isDarkMode ? 'text-[#FFE5EC]' : 'text-[#A4161A]'
+            }`}>
               {content.coupon.heading.line1} <br/>
-              <span className="text-white drop-shadow-md">{content.coupon.heading.line2}</span> {content.coupon.heading.line3}
+              <span className={isDarkMode ? 'text-[#FF4D6D] drop-shadow-md' : 'text-white drop-shadow-md'}>{content.coupon.heading.line2}</span> {content.coupon.heading.line3}
             </h2>
-            <p className="text-[#590D22] text-base sm:text-lg font-medium leading-relaxed">
+            <p className={`text-base sm:text-lg font-medium leading-relaxed ${
+              isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+            }`}>
               {content.coupon.description}
             </p>
           </div>
@@ -869,11 +991,15 @@ export default function App() {
         {/* Block 2: Polaroid Wall */}
         <div className="w-full">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] leading-tight mb-6">
+            <h2 className={`font-serif text-4xl sm:text-5xl md:text-7xl leading-tight mb-6 ${
+              isDarkMode ? 'text-[#FFE5EC]' : 'text-[#A4161A]'
+            }`}>
               {content.photos.heading.line1} <br/>
-              <span className="text-white drop-shadow-md">{content.photos.heading.line2}</span>
+              <span className={isDarkMode ? 'text-[#FF4D6D] drop-shadow-md' : 'text-white drop-shadow-md'}>{content.photos.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-base sm:text-lg font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+            <p className={`text-base sm:text-lg font-medium leading-relaxed max-w-2xl mx-auto mb-8 ${
+              isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+            }`}>
               {content.photos.description}
             </p>
 
@@ -902,13 +1028,19 @@ export default function App() {
       </div>
 
       {/* --- DIGITAL WISH JAR --- */}
-      <section className="bg-[#FFE5EC] py-16 md:py-24">
+      <section className={`py-16 md:py-24 ${
+        isDarkMode ? 'bg-[#9B2226]' : 'bg-[#FFE5EC]'
+      }`}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] mb-4">
-              {content.wishJar.heading.line1} <span className="text-[#D00000]">{content.wishJar.heading.line2}</span>
+            <h2 className={`font-serif text-4xl sm:text-5xl md:text-7xl mb-4 ${
+              isDarkMode ? 'text-[#FFE5EC]' : 'text-[#A4161A]'
+            }`}>
+              {content.wishJar.heading.line1} <span className={isDarkMode ? 'text-[#FF4D6D]' : 'text-[#D00000]'}>{content.wishJar.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-base sm:text-lg font-medium max-w-2xl mx-auto">
+            <p className={`text-base sm:text-lg font-medium max-w-2xl mx-auto ${
+              isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+            }`}>
               {content.wishJar.description}
             </p>
           </div>
@@ -964,13 +1096,19 @@ export default function App() {
       </section>
 
       {/* --- INSIDE JOKES SECTION --- */}
-      <section className="bg-gradient-to-b from-[#FFC2D1] to-[#FFE5EC] py-16 md:py-24">
+      <section className={`py-16 md:py-24 ${
+        isDarkMode ? 'bg-gradient-to-b from-[#800F2F] to-[#9B2226]' : 'bg-gradient-to-b from-[#FFC2D1] to-[#FFE5EC]'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] mb-4">
-              {content.jokes.heading.line1} <span className="text-[#D00000]">{content.jokes.heading.line2}</span>
+            <h2 className={`font-serif text-4xl sm:text-5xl md:text-7xl mb-4 ${
+              isDarkMode ? 'text-[#FFE5EC]' : 'text-[#A4161A]'
+            }`}>
+              {content.jokes.heading.line1} <span className={isDarkMode ? 'text-[#FF4D6D]' : 'text-[#D00000]'}>{content.jokes.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-base sm:text-lg font-medium max-w-2xl mx-auto">
+            <p className={`text-base sm:text-lg font-medium max-w-2xl mx-auto ${
+              isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+            }`}>
               {content.jokes.description}
             </p>
           </div>
@@ -990,26 +1128,42 @@ export default function App() {
 
 
       {/* --- INTIMATE LETTER SECTION --- */}
-      <section className="bg-gradient-to-b from-[#FFE5EC] to-[#FFC2D1] py-16 md:py-24">
+      <section className={`py-16 md:py-24 ${
+        isDarkMode ? 'bg-gradient-to-b from-[#9B2226] to-[#800F2F]' : 'bg-gradient-to-b from-[#FFE5EC] to-[#FFC2D1]'
+      }`}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="bg-gradient-to-b from-[#FFF9F7] to-[#FFFAF8] rounded-lg shadow-2xl p-6 sm:p-8 md:p-16 border border-[#FFB3C1]/30 relative">
+          <div className={`rounded-lg shadow-2xl p-6 sm:p-8 md:p-16 relative ${
+            isDarkMode 
+              ? 'bg-gradient-to-b from-[#3D0814] to-[#590D22] border-2 border-[#FF4D6D]/30' 
+              : 'bg-gradient-to-b from-[#FFF9F7] to-[#FFFAF8] border border-[#FFB3C1]/30'
+          }`}>
             {/* Paper texture overlay */}
             <div className="absolute inset-0 rounded-lg opacity-5 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect fill=%22%23D00000%22 width=%22100%22 height=%22100%22/><circle cx=%2250%22 cy=%2250%22 r=%221%22 fill=%22%23ffffff%22/></svg>')] pointer-events-none"></div>
             
-            <div className="relative z-10 font-serif text-[#590D22]">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#D00000] mb-6 sm:mb-8 text-center leading-tight">
+            <div className={`relative z-10 font-serif ${
+              isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+            }`}>
+              <h2 className={`font-serif text-3xl sm:text-4xl md:text-5xl mb-6 sm:mb-8 text-center leading-tight ${
+                isDarkMode ? 'text-[#FFE5EC]' : 'text-[#D00000]'
+              }`}>
                 {content.letter.heading}
               </h2>
               
-              <div className="space-y-4 sm:space-y-6 text-base sm:text-lg md:text-xl leading-relaxed font-sans text-[#590D22] text-justify">
+              <div className={`space-y-4 sm:space-y-6 text-base sm:text-lg md:text-xl leading-relaxed font-sans text-justify ${
+                isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
+              }`}>
                 {content.letter.paragraphs.map((para, index) => (
                   <p key={index}>{para}</p>
                 ))}
                 
-                <div className="pt-8 text-right text-[#D00000]">
+                <div className={`pt-8 text-right ${
+                  isDarkMode ? 'text-[#FFE5EC]' : 'text-[#D00000]'
+                }`}>
                   <p className="font-serif text-xl sm:text-2xl md:text-3xl italic mb-4">{content.letter.closing}</p>
                   <p className="font-serif text-xl sm:text-2xl md:text-3xl font-bold">{content.letter.signature}</p>
-                  <p className="text-sm text-[#9B2226] mt-4">{content.letter.date}</p>
+                  <p className={`text-sm mt-4 ${
+                    isDarkMode ? 'text-[#FF8FA3]' : 'text-[#9B2226]'
+                  }`}>{content.letter.date}</p>
                 </div>
               </div>
             </div>
