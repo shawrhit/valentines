@@ -1,18 +1,19 @@
 # 💌 Valentine's Day Interactive Website
 
-A personalized, fully responsive Valentine's Day website featuring an interactive music player, photo gallery, love letter, wish jar, and playful confetti celebration. Built with React and Tailwind CSS.
+A personalized, fully responsive Valentine's Day website featuring an interactive music player with waveform progress, photo gallery, love letter, wish jar, and playful confetti celebration. Built with React 19 and Tailwind CSS 4.1.
 
 ## ✨ Features
 
-- **🎵 Music Player**: Record player UI with album covers, play/pause/previous/next controls, and smooth needle animations
+- **🎵 Modern Music Player**: Dark-themed player with album art, waveform progress bar, volume control, and smooth animations
+- **🌓 Dark/Light Mode Toggle**: Beautiful theme switcher with smooth transitions between sophisticated dark and playful light themes
 - **📸 Polaroid Photo Gallery**: Handwritten captions with polaroid-style cards and hover effects
 - **💖 Love Timer**: Real-time countdown showing days, hours, and heartbeats since your anniversary with concentric circle animations
 - **💌 Love Letter**: Personalized letter with Bengali phrases and elegant typography
 - **🎫 Love Coupon**: Movie ticket-style redeemable coupon for hugs, kisses, and attention
 - **🫙 Digital Wish Jar**: Supabase-powered wish collection with persistent storage
 - **🎭 Inside Jokes**: Scratchable cards revealing personal memories
-- **🎉 Interactive Popup**: Playful "Will You Be My Valentine" modal with evasive "No" button and confetti celebration
-- **📱 Fully Responsive**: Optimized for mobile, tablet, and desktop with Tailwind breakpoints
+- **🎉 Interactive Popup**: Playful "Will You Be My Valentine" modal with evasive "No" button and 320-particle confetti celebration
+- **📱 Fully Responsive**: Mobile-first design optimized for all screen sizes with touch support
 
 ## 🛠️ Tech Stack
 
@@ -40,8 +41,8 @@ Valentines/
 │       ├── Artist-Song.mp3           # Audio files
 │       └── Artist-Song.jpg           # Album covers (1000x1000px)
 ├── src/
-│   ├── App.jsx                       # Main component (1035 lines)
-│   ├── content.js                    # Centralized content data
+│   ├── App.jsx                       # Main component (~1200 lines, fully documented)
+│   ├── content.js                    # Centralized content data (text, captions, music)
 │   ├── main.jsx                      # React entry point
 │   └── index.css                     # Tailwind imports
 ├── eslint.config.js
@@ -49,7 +50,7 @@ Valentines/
 └── vite.config.js
 ```
 
-## 🚀 Setup Instructions
+## Setup Instructions
 
 ### Prerequisites
 - Node.js (v18+ recommended)
@@ -160,32 +161,79 @@ export const content = {
 };
 ```
 
+## 🎨 Theme System
+
+### Dark Mode (Default)
+- **Background**: Deep burgundy/maroon gradient (`#590D22` to `#800F2F`)
+- **Text**: Light cream and pink shades (`#FFE5EC`, `#FFC2D1`)
+- **Accents**: Vibrant reds and pinks (`#FF4D6D`, `#D00000`)
+- **Vibe**: Sophisticated, intimate, evening romantic atmosphere
+
+### Light Mode
+- **Background**: Bright pink (`#FFC2D1`)
+- **Text**: Deep reds and burgundy (`#D00000`, `#9B2226`)
+- **Accents**: White and light pinks
+- **Vibe**: Cheerful, playful, classic Valentine's Day
+
+Toggle between modes with the ☀️/🌙 button in the top-right corner. All colors transition smoothly with CSS animations.
+
 ## 🎨 Key Animation Features
 
-- **spin-slow**: 20-second infinite rotation for record player disk
-- **yay-confetti-burst**: Bottom-to-top confetti explosion with 320 particles
-- **float**: Floating hearts and emoji animations
-- **pulse-slow**: Gentle heartbeat effect on timer
-- **Scratchable cards**: Touch/mouse-interactive reveal effect
+- **spin-slow**: 20-second infinite rotation for album cover
+- **bob**: Subtle 2-second bobbing animation for waveform progress indicator
+- **yay-confetti-burst**: Bottom-to-top confetti explosion with 320 particles bursting from edges
+- **float**: Floating hearts and emoji animations (6-second cycles)
+- **pulse-slow**: Gentle heartbeat effect on timer (3-second pulse)
+- **float-heart**: Decorative background heart animations with varied timing
+- **Scratchable cards**: HTML5 Canvas-based touch/mouse-interactive reveal effect
 
 ## 🎵 Music Player Details
 
-The music player features:
-- **Event-driven state management** for accurate play/pause synchronization
-- **Preserved disk rotation** using CSS `animationPlayState` (pauses without restart)
-- **Album cover images** displayed on rotating disk
-- **Animated needle** that syncs with audio events
-- **Navigation controls** that preserve play/pause intent when switching tracks
-- **Auto-play on load** (can be disabled in code)
+The modern music player features:
+- **Waveform Progress Bar**: SVG-based squiggly line with gradient stroke and progress tracking
+- **Bobbing Indicator**: Animated progress dot that subtly bobs up and down (1px movement)
+- **Spinning Album Art**: Rotating cover that preserves state on pause using CSS `animationPlayState`
+- **Volume Control**: Visual slider with real-time percentage display and gradient fill
+- **Event-driven State**: Audio element events ensure accurate play/pause synchronization
+- **Preserved Playback State**: Play/pause intent maintained when switching tracks
+- **Theme-Integrated Design**: Dark burgundy/maroon styling matching site theme
+- **Touch-Optimized**: Large touch targets for mobile devices (40px+ buttons)
 
-## 📱 Responsive Design
+## 📱 Responsive Design & Mobile Optimization
 
-Fully optimized with Tailwind breakpoints:
-- **Mobile** (default): Single column, compact spacing
-- **Tablet** (sm: 640px+): Adjusted typography and padding
-- **Desktop** (md: 768px+): Two-column layouts, larger text, expanded spacing
+**Mobile-First Approach** with Tailwind breakpoints:
+- **Mobile** (default, <640px): 
+  - Single column layouts
+  - Compact 4px/8px spacing
+  - Touch-friendly 44px+ button targets
+  - Full-width components
+  - Reduced text sizes (text-sm, text-base)
+  - Stacked navigation elements
+  
+- **Tablet** (sm: 640px+): 
+  - Adjusted typography (text-lg, text-xl)
+  - Increased padding (py-8, py-12)
+  - Moderate spacing (gap-6, gap-8)
+  
+- **Desktop** (md: 768px+): 
+  - Two-column layouts
+  - Larger headings (text-7xl, text-8xl)
+  - Expanded spacing (py-16, py-24)
+  - Floating icons and decorative elements
+  - Side-by-side content blocks
 
-All sections include responsive utilities: `text-4xl sm:text-5xl md:text-8xl`, `py-8 sm:py-12 md:py-16`
+**Touch Optimizations:**
+- Minimum 40px touch targets for all interactive elements
+- Swipe-friendly scratchable cards with touch event handling
+- Smooth scroll behavior and momentum scrolling
+- Responsive music player (240px mobile, 260px tablet+)
+- Tap-friendly polaroid gallery cards
+
+**Performance:**
+- Lazy-loaded images with proper `loading="eager"` for above-fold content
+- Optimized animations using `will-change` and `transform`
+- Efficient re-renders with proper React hooks usage
+- Debounced audio progress updates (every 100ms)
 
 ## 🔧 Development Commands
 
@@ -218,29 +266,103 @@ npm run build
 ## 🎯 Customization Tips
 
 1. **Colors**: All colors use Tailwind utilities. Main palette:
-   - `#D00000` - Deep red (headings)
-   - `#FF4D6D` - Vibrant red (accents)
-   - `#FFC2D1` - Light pink (backgrounds)
-   - `#FFE5EC` - Pale pink (buttons)
+   - **Dark Mode**: `#590D22`, `#800F2F` (backgrounds), `#FFE5EC`, `#FFC2D1` (text)
+   - **Light Mode**: `#FFC2D1`, `#FFE5EC` (backgrounds), `#D00000`, `#9B2226` (text)
+   - **Accents**: `#FF4D6D` (vibrant red), `#FF8FA3` (soft pink)
 
 2. **Fonts**: Import additional fonts in [src/App.jsx](src/App.jsx) style block:
    ```css
    @import url('https://fonts.googleapis.com/css2?family=Your+Font&display=swap');
    ```
 
-3. **Photos**: Use square images (1:1 ratio) for best polaroid effect
+3. **Photos**: Use square images (1:1 ratio, 500x500px minimum) for best polaroid effect
 
-4. **Music**: Album covers should be 1000x1000px for crisp display
+4. **Music**: Album covers should be 1000x1000px for crisp display on rotating player
 
-5. **Anniversary Date**: Update in [src/App.jsx](src/App.jsx) `LoveTimer` component
+5. **Anniversary Date**: Update in [src/App.jsx](src/App.jsx) `LoveTimer` component (line ~176):
+   ```javascript
+   const startDate = new Date('2025-05-25T00:00:00');
+   ```
+
+6. **Default Theme**: Change initial dark mode state in [src/App.jsx](src/App.jsx) (line ~662):
+   ```javascript
+   const [isDarkMode, setIsDarkMode] = useState(true); // false for light mode
+   ```
+
+## 🏗️ Component Architecture
+
+**Main Components:**
+- `ValentinePopup` - Initial interactive modal with mouse-tracking "No" button
+- `YayPopup` - Celebration modal with confetti burst animation
+- `YayConfetti` - 320 animated confetti particles with physics simulation
+- `FloatingIcon` - Reusable floating emoji with customizable delays
+- `LoveTimer` - Anniversary counter with theme-aware colors
+- `PhotoCard` - Polaroid-style photo with tape effect and caption
+- `MusicPlayer` - Modern card design with waveform and controls
+- `JokeCard` - Canvas-based scratchable reveal cards
+- `FloatingHearts` - Background decoration with 15 animated hearts
+- `FairyLights` - SVG string lights with pulsing bulbs
+
+**State Management:**
+- React hooks only (no external state library)
+- Component-local state for UI interactions
+- Supabase integration for persistent wish storage
+- Theme state passed via props to child components
+
+**Event Handling:**
+- Audio event listeners for music player synchronization
+- Mouse tracking for evasive button behavior
+- Touch events for mobile scratchable cards
+- Keyboard-accessible controls throughout
 
 ## 📝 Credits
 
 - **Design & Development**: Rohit K Shaw
 - **For**: Silve (মিষ্টি দই)
 - **Icons**: Lucide React
-- **Fonts**: Google Fonts
+- **Fonts**: Google Fonts (Yeseva One, DM Sans, The Girl Next Door)
 - **Backend**: Supabase
+- **Build Tools**: Vite + React 19 + Tailwind CSS 4.1
+
+## 📚 Code Documentation
+
+The codebase is fully documented with:
+- **JSDoc comments** on all major components explaining functionality, props, and behavior
+- **Inline comments** for complex logic and state management
+- **Architecture notes** in component headers describing design patterns
+- **Performance tips** documenting optimization strategies
+- **Detailed file header** in App.jsx with complete feature overview
+
+Key documentation locations:
+- [src/App.jsx](src/App.jsx) - Main component with comprehensive JSDoc
+- [src/content.js](src/content.js) - Content configuration with usage guide
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) - AI assistant context
+- This README - Setup and customization guide
+
+## 🔄 Recent Updates (v2.0.0)
+
+**Theme System:**
+- Added dark/light mode toggle with smooth transitions
+- Conditional theming throughout all sections
+- Default dark mode with sophisticated burgundy palette
+
+**Music Player Redesign:**
+- Modern card design with waveform progress bar
+- Volume control with visual feedback
+- Improved mobile responsiveness (240px/260px)
+- Enhanced text legibility with larger sizes
+
+**Mobile Optimizations:**
+- Touch-friendly 44px+ button targets
+- Responsive typography scaling
+- Full-width layouts on mobile
+- Optimized spacing and padding for small screens
+
+**Code Quality:**
+- Comprehensive JSDoc documentation
+- Performance optimizations (GPU acceleration, event cleanup)
+- Better semantic HTML structure
+- Accessibility improvements
 
 ## 💝 License
 

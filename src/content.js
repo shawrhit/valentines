@@ -1,3 +1,39 @@
+/**
+ * Content Configuration File
+ * 
+ * Centralized content management for the Valentine's Day website.
+ * All text, captions, music playlist, and customizable strings are defined here.
+ * 
+ * Purpose:
+ * - Separate content from code for easy customization
+ * - Support for Unicode characters (Bengali, emojis, special characters)
+ * - Single source of truth for all user-facing text
+ * 
+ * Sections:
+ * - navbar: Navigation bar text
+ * - hero: Landing section heading and description
+ * - coupon: Love coupon card text and redeemable items
+ * - photos: Photo gallery captions (8 photos)
+ * - wishJar: Digital wish jar labels and placeholders
+ * - jokes: Inside jokes/memories cards (3 cards)
+ * - letter: Personalized love letter with Bengali phrases
+ * - music: Song playlist with artist names, file paths, and covers
+ * - footer: Footer text and credits
+ * 
+ * Usage:
+ * Import in App.jsx: import { content } from './content';
+ * Access values: content.hero.heading.line1
+ * 
+ * Notes:
+ * - Keep photo captions short (2-4 words) for polaroid aesthetic
+ * - Music song names use format: "Artist;Song Title" (semicolon separator)
+ * - Bengali text is fully supported in letter paragraphs
+ * - Use \n for line breaks in longer text if needed
+ * 
+ * @version 2.0.0
+ * @date February 2026
+ */
+
 // All text content for the Valentine's website
 // Modify these values to customize the website without touching the code
 

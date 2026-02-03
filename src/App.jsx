@@ -1,3 +1,44 @@
+/**
+ * ❤️ Valentine's Day Interactive Website - Main Application Component
+ * 
+ * A personalized, fully responsive Valentine's Day website featuring:
+ * - Interactive music player with waveform progress
+ * - Dark/Light theme toggle with smooth transitions
+ * - Polaroid photo gallery with handwritten captions
+ * - Real-time anniversary timer with heartbeat counter
+ * - Personalized love letter with Bengali support
+ * - Movie ticket-style love coupon
+ * - Supabase-powered digital wish jar
+ * - Scratchable inside joke cards
+ * - Playful Valentine's popup with confetti celebration
+ * 
+ * Architecture:
+ * - Single-file component design (~1200 lines)
+ * - React 19 with hooks (useState, useRef, useEffect)
+ * - Tailwind CSS 4.1 for styling
+ * - Mobile-first responsive design
+ * - Event-driven state management
+ * 
+ * Key Components:
+ * - ValentinePopup: Initial modal with evasive "No" button
+ * - YayPopup/YayConfetti: Celebration with 320 animated particles
+ * - LoveTimer: Anniversary countdown with concentric circles
+ * - MusicPlayer: Modern player with waveform and volume control
+ * - PhotoCard: Polaroid-style photo gallery
+ * - JokeCard: Canvas-based scratchable reveals
+ * - FloatingHearts/FairyLights: Decorative animations
+ * 
+ * Customization:
+ * - All text content is in src/content.js
+ * - Anniversary date: Line ~176 (LoveTimer component)
+ * - Supabase config: Lines ~14-16
+ * - Default theme: Line ~662 (isDarkMode state)
+ * 
+ * @author Rohit K Shaw
+ * @version 2.0.0
+ * @date February 2026
+ */
+
 import React, { useState, useEffect, useRef } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { Heart, ArrowRight, X, Play, Pause, Volume2 } from 'lucide-react';
@@ -6,6 +47,11 @@ import { content } from './content';
 /**
  * Supabase client configuration
  * Used for storing and retrieving wishes in the Digital Wish Jar
+ * 
+ * Setup Instructions:
+ * 1. Create a Supabase project at https://supabase.com
+ * 2. Create a 'wishes' table with columns: id (uuid, primary key), text (text), created_at (timestamp)
+ * 3. Replace the URL and key below with your project credentials
  */
 const supabaseUrl = 'https://btaybuyzqtgbqvkwluwy.supabase.co';
 const supabaseAnonKey = 'sb_publishable_syqfVzHNqwiQbGzmmFTf7w_aIKTN0lI';
@@ -13,8 +59,20 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 /**
  * ValentinePopup Component
- * Initial interactive modal with playful "evasive No button" that moves on hover
- * @param {Function} onYes - Callback when user clicks "YES!" button
+ * 
+ * Initial interactive modal that greets the user with a playful question.
+ * Features an "evasive No button" that moves to a random position when the user
+ * tries to hover over it, making it nearly impossible to click.
+ * 
+ * @param {Function} onYes - Callback function invoked when user clicks "YES!" button
+ * 
+ * State:
+ * - noBtnPos: Object containing CSS position properties (left, top) for the No button
+ * 
+ * Behavior:
+ * - YES button: Full width on mobile, auto width on desktop, triggers confetti celebration
+ * - NO button: Moves to random screen position on mouseEnter event using inline styles
+ * - Mobile-optimized: Touch-friendly button sizes (py-3/py-4) with full-width layout
  */
 const ValentinePopup = ({ onYes }) => {
   const [noBtnPos, setNoBtnPos] = useState({});
@@ -62,7 +120,25 @@ const ValentinePopup = ({ onYes }) => {
 
 /**
  * YayConfetti Component
- * Creates 320 animated confetti particles that burst from bottom edges
+ * 
+ * Creates an immersive confetti burst animation with 320 particles.
+ * Particles emerge from the left and right bottom edges of the screen
+ * and burst outward in a fountain-like pattern.
+ * 
+ * Physics Simulation:
+ * - 160 particles from each side (left/right)
+ * - Random colors from Valentine's palette
+ * - Randomized delay (0-0.4s) for staggered appearance
+ * - Duration variance (2.0-3.8s) for natural feel
+ * - Horizontal displacement: ±180-700px based on side
+ * - Vertical displacement: -260 to -780px (always upward)
+ * - Full 540° rotation during flight
+ * - Size variance: 6-14px (width), aspect ratio 1:0.6
+ * 
+ * Performance:
+ * - Uses CSS transforms and will-change for GPU acceleration
+ * - Pointer-events disabled to maintain clickability of underlying elements
+ * - Self-cleaning (opacity fades to 0 at animation end)
  */
 const YayConfetti = () => (
   <div className="pointer-events-none fixed inset-0 z-[130] overflow-hidden">
@@ -263,9 +339,39 @@ const PhotoCard = ({ src, caption, rotation = 0, captionFont = 'font-handwriting
 
 /**
  * MusicPlayer Component
- * Modern music player with album art, waveform progress, and "up next" queue
- * Features event-driven state management to sync UI with audio element
- * Supports song navigation with preserved playback state
+ * 
+ * Modern music player with album art, waveform progress, and volume control.
+ * Features event-driven state management to sync UI with audio element.
+ * Supports song navigation with preserved playback state.
+ * 
+ * Features:
+ * - Rotating album cover (20s spin animation)
+ * - SVG waveform progress bar with gradient
+ * - Bobbing progress indicator (subtle 1px vertical movement)
+ * - Volume control slider with visual feedback
+ * - Previous/Next/Play/Pause controls
+ * - Auto-play on mount and track change
+ * - Touch-optimized button sizes (40px+)
+ * 
+ * State Management:
+ * - isPlaying: Synced via audio element 'play'/'pause' events
+ * - currentSong: Index of active song in playlist
+ * - progress: Percentage (0-100) updated via 'timeupdate' event
+ * - volume: Float (0-1) controlling audio.volume property
+ * 
+ * Audio Event Handling:
+ * - 'play' event: Sets isPlaying to true
+ * - 'pause' event: Sets isPlaying to false
+ * - 'timeupdate' event: Updates progress percentage
+ * - 'ended' event: Auto-advances to next song
+ * - 'error' event: Logs error and skips to next track after 1s
+ * 
+ * Performance Optimizations:
+ * - Album cover uses animationPlayState (pause/resume without restart)
+ * - Event listeners properly cleaned up in useEffect return
+ * - Debounced progress updates (fires on audio timeupdate, ~4Hz)
+ * 
+ * @component
  */
 const MusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(true);
