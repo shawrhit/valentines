@@ -47,10 +47,20 @@ export const content = {
 
   photos: {
     heading: {
-      line1: "You're",
-      line2: "Beautiful",
+      line1: "À mes yeux",
+      line2: "Tu es la plus belle",
     },
     description: "There is nothing like an ugly photo of my beautiful baby.",
+    items: [
+      { id: 1, caption: "Stole My Heart" },
+      { id: 2, caption: "A Literal Doll" },
+      { id: 3, caption: "Favourite Photo" },
+      { id: 4, caption: "Heart Skipped" },
+      { id: 5, caption: "Her Eyes" },
+      { id: 6, caption: "Mon Amour" },
+      { id: 7, caption: "Sweet Moments" },
+      { id: 8, caption: "Always" },
+    ],
   },
 
   wishJar: {
@@ -104,12 +114,12 @@ export const content = {
     paragraphs: [
       "\"Hey, I like you.\"",
       "\"I like you too, I wanna know so much about you.\"",
-      "Our journey definitely didn't start with just those words, but they removed the last barrier between us. From that moment on, we could finally be whatever we wanted to be.",
-      "From those first texts and photos to voice notes, long calls, and finally our confessions, we have come so far yet grown so close. We have crossed every limit, or perhaps it's better to say our love and lust have no limits.",
-      "I built this entire website just for you because a regular card wouldn't cut it. Every day with you feels like a new adventure. From the small moments we share to the big dreams we chase, you make everything brighter.",
-      "I am so incredibly grateful for you. You gave me everything I ever wanted and dreamt of. You make me feel things I never thought I could feel, and you make me do things I never thought I would do. Thank you for choosing me and accepting me for exactly who I am.",
-      "They say, \"Don't accept your lover as they are; instead, gradually change them to their best possible form.\" You have truly made the best out of me, and I am so thankful for that growth.",
-      "I love your smile. You are my favorite notification and my favorite person. Here's to us, to more memories, and to forever.",
+      "Our journey definitely didn't start with just those words, but they removed the last barrier between us. From that moment on, we could finally be whatever we wanted to be. And somewhere along the way, \"I like you\" quietly turned into \"আমি তোমাকে ভালোবাসি.\"",
+      "From those first texts and photos to voice notes, long calls, and finally our confessions, we have come so far yet grown so close. Every little step brought us nearer, and now I can truly say, তুমি আমার খুব আপন মানুষ, you mean so much to me.",
+      "I built this entire website just for you because a regular card wouldn't cut it. Every day with you feels like a new adventure. From the small moments we share to the big dreams we chase, you make everything brighter. তোমার সাথে থাকলেই পৃথিবীটা একটু বেশি সুন্দর লাগে.",
+      "I am so incredibly grateful for you. You gave me everything I ever wanted and dreamt of. You make me feel things I never thought I could feel, and you make me do things I never thought I would do. Thank you for choosing me and accepting me for exactly who I am. আমাকে যেমন আছি তেমনভাবেই ভালোবাসার জন্য ধন্যবাদ.",
+      "They say, \"Don't accept your lover as they are; instead, gradually change them to their best possible form.\" You have truly made the best out of me, and I am so thankful for that growth. With you, I feel like a better version of myself. তোমার জন্যই আমি আজ একটু ভালো মানুষ.",
+      "I love your smile. You are my favorite notification and my favorite person. তুমি আমার সবচেয়ে প্রিয় মানুষ. Here's to us, to more memories, and to forever.",
     ],
     closing: "With all my love,",
     signature: "Rohit",
@@ -126,6 +136,7 @@ export const content = {
       { name: "The 1975;About You", url: "/music/The 1975-About You.mp3", cover: "/music/The 1975-About You.jpg" },
       { name: "Cigarettes After Sex;Tejano Blue", url: "/music/Cigarettes After Sex-Tejano Blue.mp3", cover: "/music/Cigarettes After Sex-Tejano Blue.jpg" },
       { name: "Taylor Swift;Daylight", url: "/music/Taylor Swift-Daylight.mp3", cover: "/music/Taylor Swift-Daylight.jpg" },
+      { name: "Cigarettes After Sex;Sunsetz", url: "/music/Cigarettes After Sex-Sunsetz.mp3", cover: "/music/Cigarettes After Sex-Sunsetz.jpg" },
     ],
   },
 };

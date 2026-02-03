@@ -56,24 +56,90 @@ const ValentinePopup = ({ onYes }) => {
   );
 };
 
-// 2. Confetti Effect
-const Confetti = () => (
-  <div className="fixed inset-0 pointer-events-none z-[90] overflow-hidden">
-    {[...Array(30)].map((_, i) => (
-      <div 
-        key={i}
-        className="absolute text-4xl animate-fall"
-        style={{
-          left: `${Math.random() * 100}%`,
-          animationDelay: `${Math.random() * 5}s`,
-          animationDuration: `${3 + Math.random() * 5}s`
-        }}
-      >
-        {['❤️', '💖', '🌹', '✨', '🧸'][Math.floor(Math.random() * 5)]}
-      </div>
-    ))}
+// 2. Yay Popup After Yes
+const YayConfetti = () => (
+  <div className="pointer-events-none fixed inset-0 z-[130] overflow-hidden">
+    {[...Array(320)].map((_, i) => {
+      const colors = ['#FF4D6D', '#FFC2D1', '#D00000', '#FFE5EC', '#FF8FA3', '#9B2226'];
+      const side = i % 2 === 0 ? 'left' : 'right';
+      const edgeOffset = side === 'left' ? -2 : 98;
+      const left = edgeOffset + Math.random() * 10;
+      const delay = Math.random() * 0.4;
+      const duration = Math.random() * 1.8 + 2.0;
+      const rotate = Math.random() * 360;
+      const tx = side === 'left' ? Math.random() * 520 + 180 : -(Math.random() * 520 + 180);
+      const ty = -(Math.random() * 520 + 260); // shoot upward
+      const size = Math.random() * 8 + 6;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      return (
+        <span
+          key={i}
+          className="absolute confetti-piece"
+          style={{
+            left: `${left}%`,
+            bottom: '0',
+            width: `${size}px`,
+            height: `${size * 0.6}px`,
+            backgroundColor: color,
+            animationDelay: `${delay}s`,
+            animationDuration: `${duration}s`,
+            transform: `rotate(${rotate}deg)`,
+            '--tx': `${tx}px`,
+            '--ty': `${ty}px`,
+          }}
+        />
+      );
+    })}
   </div>
 );
+
+const YayPopup = ({ onClose }) => (
+  <div
+    className="fixed inset-0 z-[120] flex items-center justify-center bg-black/40 p-4"
+    onClick={onClose}
+  >
+    <div
+      className="relative w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <style>{`
+        .confetti-piece {
+          border-radius: 2px;
+          animation: yay-confetti-burst linear forwards;
+          will-change: transform, opacity;
+        }
+        @keyframes yay-confetti-burst {
+          0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+          100% { transform: translateY(var(--ty, -320px)) translateX(var(--tx, 0)) rotate(540deg); opacity: 0; }
+        }
+      `}</style>
+      <YayConfetti />
+      <button
+        onClick={onClose}
+        className="absolute right-4 top-4 rounded-full bg-[#FFE5EC] p-2 text-[#D00000] hover:bg-[#FFB3C1]"
+        aria-label="Close"
+      >
+        <X className="h-5 w-5" />
+      </button>
+      <img
+        src="/images/yay-kitty.gif"
+        alt="Yay"
+        className="mx-auto mb-6 h-[391px] w-[220px] rounded-2xl object-contain"
+      />
+      <h2 className="font-serif text-4xl text-[#D00000]">Yayyyy!</h2>
+      <p className="mt-3 text-[#590D22]">You made my day 💖</p>
+      <button
+        onClick={onClose}
+        className="mt-6 rounded-full bg-[#D00000] px-8 py-3 font-bold text-white shadow-lg hover:bg-[#9B2226]"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+);
+
+// 3. Confetti Effect (removed)
 
 // --- ORIGINAL COMPONENTS (From V1) ---
 
@@ -92,8 +158,8 @@ const LoveTimer = () => {
   const [time, setTime] = useState({ days: 0, hours: 0, heartbeats: 0 });
 
   useEffect(() => {
-    // START DATE
-    const startDate = new Date('2025-11-17T00:00:00'); 
+    // START DATES
+    const startDate = new Date('2025-05-25T00:00:00'); 
 
     const interval = setInterval(() => {
       const now = new Date();
@@ -111,32 +177,38 @@ const LoveTimer = () => {
   }, []);
 
   return (
-    <div className="relative w-full py-20 overflow-hidden flex flex-col items-center justify-center text-center">
+    <div className="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden flex flex-col items-center justify-center text-center">
       {/* Concentric Circles Background */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
-        <div className="w-[800px] h-[800px] rounded-full border-[40px] border-white/20 scale-150"></div>
-        <div className="absolute w-[600px] h-[600px] rounded-full border-[40px] border-white/20 scale-125"></div>
-        <div className="absolute w-[400px] h-[400px] rounded-full border-[40px] border-white/20 scale-100"></div>
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-50">
+        <div className="w-[1000px] h-[1000px] rounded-full border-[35px] border-[#FF4D6D] scale-175"></div>
+        <div className="absolute w-[900px] h-[900px] rounded-full border-[35px] border-[#FFC2D1] scale-160"></div>
+        <div className="absolute w-[800px] h-[800px] rounded-full border-[35px] border-[#FFE5EC] scale-150"></div>
+        <div className="absolute w-[700px] h-[700px] rounded-full border-[35px] border-[#FF8FA3] scale-140"></div>
+        <div className="absolute w-[600px] h-[600px] rounded-full border-[35px] border-[#FFB3C1] scale-125"></div>
+        <div className="absolute w-[500px] h-[500px] rounded-full border-[35px] border-[#FF4D6D] scale-115"></div>
+        <div className="absolute w-[400px] h-[400px] rounded-full border-[35px] border-[#FFC2D1] scale-100"></div>
+        <div className="absolute w-[300px] h-[300px] rounded-full border-[35px] border-[#FFE5EC] scale-85"></div>
+        <div className="absolute w-[200px] h-[200px] rounded-full border-[35px] border-[#FF8FA3] scale-70"></div>
       </div>
 
       <div className="relative z-10 animate-pulse-slow">
-        <div className="text-[150px] leading-none filter drop-shadow-2xl">❤️</div>
+        <div className="text-[110px] sm:text-[130px] md:text-[150px] leading-none filter drop-shadow-2xl">❤️</div>
       </div>
       
       <div className="relative z-10 mt-8 font-serif text-[#D00000]">
-        <h2 className="text-4xl md:text-6xl mb-4">Together For</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-6xl mb-4">I Have Known You For</h2>
         <div className="flex flex-col md:flex-row gap-6 md:gap-10 justify-center items-center text-[#9B2226]">
           <div className="flex flex-col items-center">
-            <span className="text-sm md:text-base uppercase tracking-wide">Days</span>
-            <span className="text-4xl md:text-6xl font-bold">{time.days}</span>
+            <span className="text-xs sm:text-sm md:text-base uppercase tracking-wide">Days</span>
+            <span className="text-3xl sm:text-4xl md:text-6xl font-bold">{time.days}</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-sm md:text-base uppercase tracking-wide">Hours</span>
-            <span className="text-4xl md:text-6xl font-bold">{time.days * 24 + time.hours}</span>
+            <span className="text-xs sm:text-sm md:text-base uppercase tracking-wide">Hours</span>
+            <span className="text-3xl sm:text-4xl md:text-6xl font-bold">{time.days * 24 + time.hours}</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-sm md:text-base uppercase tracking-wide">Heartbeats</span>
-            <span className="text-4xl md:text-6xl font-bold">{time.heartbeats.toLocaleString()}</span>
+            <span className="text-xs sm:text-sm md:text-base uppercase tracking-wide">Heartbeats</span>
+            <span className="text-3xl sm:text-4xl md:text-6xl font-bold">{time.heartbeats.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -145,7 +217,7 @@ const LoveTimer = () => {
 };
 
 // 5. Photo Card
-const PhotoCard = ({ src, caption, rotation = 0 }) => (
+const PhotoCard = ({ src, caption, rotation = 0, captionFont = 'font-handwriting' }) => (
   <div 
     className="relative group bg-white p-3 pb-12 shadow-xl transition-transform duration-300 hover:z-20 hover:scale-105"
     style={{ transform: `rotate(${rotation}deg)` }}
@@ -155,7 +227,7 @@ const PhotoCard = ({ src, caption, rotation = 0 }) => (
       {/* Glossy overlay effect */}
       <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none"></div>
     </div>
-    <p className="absolute bottom-4 left-0 right-0 text-center font-handwriting text-2xl text-gray-700">
+    <p className={`absolute bottom-1 left-0 right-0 text-center ${captionFont} text-2xl text-gray-700`}>
       {caption}
     </p>
     {/* Tape effect */}
@@ -168,6 +240,7 @@ const MusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentSong, setCurrentSong] = useState(0);
   const audioRef = useRef(null);
+  const diskRef = useRef(null);
   
   const songs = content.music.songs;
   
@@ -184,9 +257,8 @@ const MusicPlayer = () => {
       if (isPlaying) {
         audioRef.current.pause();
       } else {
-        audioRef.current.play();
+        audioRef.current.play().catch(err => console.error('Play failed:', err));
       }
-      setIsPlaying(!isPlaying);
     }
   };
   
@@ -196,35 +268,50 @@ const MusicPlayer = () => {
     setCurrentSong(next);
   };
   
-  // Handle audio source and playback when song changes
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.load();
-      if (isPlaying) {
-        audioRef.current.play().catch(err => console.error('Play failed:', err));
-      }
-    }
-  }, [currentSong, songs, isPlaying]);
+  const prevSong = () => {
+    const prev = (currentSong - 1 + songs.length) % songs.length;
+    console.log(`Going back from song ${currentSong + 1} to ${prev + 1}`);
+    setCurrentSong(prev);
+  };
   
-  // Handle play/pause state changes
+  // Handle audio source when song changes
   useEffect(() => {
     if (audioRef.current) {
-      if (isPlaying) {
+      const wasPlaying = isPlaying;
+      audioRef.current.load();
+      if (wasPlaying) {
         audioRef.current.play().catch(err => console.error('Play failed:', err));
-      } else {
-        audioRef.current.pause();
       }
     }
-  }, [isPlaying]);
+  }, [currentSong]);
+  
+  // Sync isPlaying state with actual audio state
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+    
+    return () => {
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+    };
+  }, []);
 
   return (
     <div className="fixed bottom-4 right-4 z-50">
       <div className="bg-gradient-to-br from-[#590D22] to-[#800F2F] rounded-3xl shadow-2xl border-4 border-[#FF4D6D] p-3 md:p-6 md:max-w-xs">
         {/* Record Player */}
         <div className="relative mb-2 md:mb-4 flex justify-center">
-          <div className={`w-16 h-16 md:w-32 md:h-32 rounded-full bg-black border-4 md:border-8 border-[#D00000] shadow-xl relative overflow-hidden ${
-            isPlaying ? 'animate-spin-slow' : ''
-          }`}>
+          <div 
+            ref={diskRef}
+            className="w-16 h-16 md:w-32 md:h-32 rounded-full bg-black border-4 md:border-8 border-[#D00000] shadow-xl relative overflow-hidden animate-spin-slow"
+            style={{ animationPlayState: isPlaying ? 'running' : 'paused' }}
+          >
             {/* Album Cover Image */}
             <img 
               src={songs[currentSong].cover} 
@@ -268,23 +355,37 @@ const MusicPlayer = () => {
         {/* Controls */}
         <div className="flex items-center justify-center gap-2 md:gap-3">
           {songs.length > 1 && (
+            <>
+              <button 
+                onClick={prevSong}
+                className="bg-white/20 text-[#FFE5EC] p-2 rounded-full hover:bg-white/30 transition-all active:scale-95"
+                title="Previous Song"
+              >
+                <ArrowRight className="w-4 h-4 rotate-180" />
+              </button>
+              <button 
+                onClick={togglePlay}
+                className="bg-[#FF4D6D] text-white p-2 md:p-4 rounded-full hover:bg-[#D00000] transition-all hover:scale-110 active:scale-95 shadow-lg"
+              >
+                {isPlaying ? <Pause className="w-4 h-4 md:w-6 md:h-6" /> : <Play className="w-4 h-4 md:w-6 md:h-6 ml-0.5" />}
+              </button>
+              <button 
+                onClick={nextSong}
+                className="bg-white/20 text-[#FFE5EC] p-2 rounded-full hover:bg-white/30 transition-all active:scale-95"
+                title="Next Song"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
+          {songs.length === 1 && (
             <button 
-              onClick={nextSong}
-              className="bg-white/20 text-[#FFE5EC] p-2 rounded-full hover:bg-white/30 transition-all active:scale-95"
-              title="Next Song"
+              onClick={togglePlay}
+              className="bg-[#FF4D6D] text-white p-2 md:p-4 rounded-full hover:bg-[#D00000] transition-all hover:scale-110 active:scale-95 shadow-lg"
             >
-              <ArrowRight className="w-4 h-4" />
+              {isPlaying ? <Pause className="w-4 h-4 md:w-6 md:h-6" /> : <Play className="w-4 h-4 md:w-6 md:h-6 ml-0.5" />}
             </button>
           )}
-          <button 
-            onClick={togglePlay}
-            className="bg-[#FF4D6D] text-white p-2 md:p-4 rounded-full hover:bg-[#D00000] transition-all hover:scale-110 active:scale-95 shadow-lg"
-          >
-            {isPlaying ? <Pause className="w-4 h-4 md:w-6 md:h-6" /> : <Play className="w-4 h-4 md:w-6 md:h-6 ml-0.5" />}
-          </button>
-          <div className="hidden md:block bg-white/20 p-2 rounded-full">
-            <Volume2 className="w-4 h-4 text-[#FFE5EC]" />
-          </div>
         </div>
       </div>
       
@@ -479,7 +580,7 @@ const FairyLights = () => (
 
 export default function App() {
   const [started, setStarted] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [showYay, setShowYay] = useState(false);
   const [wishInput, setWishInput] = useState('');
   const [wishes, setWishes] = useState([]);
   const [isWishLoading, setIsWishLoading] = useState(true);
@@ -524,12 +625,10 @@ export default function App() {
   }, []);
 
   const handleStart = () => {
-    setShowConfetti(true);
-    setTimeout(() => {
-      setStarted(true);
-      setShowConfetti(false);
-    }, 1500); // Wait for confetti burst
+    setStarted(true);
+    setShowYay(true);
   };
+
 
   if (!started) return (
     <>
@@ -538,6 +637,20 @@ export default function App() {
         .font-serif { font-family: 'Yeseva One', cursive; }
         .font-sans { font-family: 'DM Sans', sans-serif; }
         .bg-stripes-red { background-image: linear-gradient(135deg, #D00000 10%, transparent 10%, transparent 50%, #D00000 50%, #D00000 60%, transparent 60%, transparent 100%); background-size: 20px 20px; }
+        
+        @keyframes confetti-fall {
+          0% { 
+            transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            opacity: 1;
+          }
+          100% { 
+            transform: translateY(100vh) translateX(var(--tx, 0)) rotate(720deg) scale(0);
+            opacity: 0;
+          }
+        }
+        .animate-confetti { 
+          animation: confetti-fall linear forwards !important;
+        }
       `}</style>
       <ValentinePopup onYes={handleStart} />
     </>
@@ -547,10 +660,10 @@ export default function App() {
     <div className="min-h-screen bg-[#FFC2D1] overflow-x-hidden font-sans selection:bg-[#FF4D6D] selection:text-white">
       {/* Import Fonts & Styles (Merged V1 + Popup styles) */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:wght@400;700&family=Gloria+Hallelujah&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:wght@400;700&family=Gloria+Hallelujah&family=The+Girl+Next+Door&display=swap');
         .font-serif { font-family: 'Yeseva One', cursive; }
         .font-sans { font-family: 'DM Sans', sans-serif; }
-        .font-handwriting { font-family: 'Gloria Hallelujah', cursive; }
+        .font-handwriting { font-family: 'The Girl Next Door', cursive; }
         
         @keyframes float {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -570,6 +683,20 @@ export default function App() {
           100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
         }
         .animate-fall { animation: fall linear forwards; }
+
+        @keyframes confetti-fall {
+          0% { 
+            transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            opacity: 1;
+          }
+          100% { 
+            transform: translateY(100vh) translateX(var(--tx, 0)) rotate(720deg) scale(0);
+            opacity: 0;
+          }
+        }
+        .animate-confetti { 
+          animation: confetti-fall linear forwards !important;
+        }
         
         @keyframes spin-slow {
           from { transform: rotate(0deg); }
@@ -586,38 +713,43 @@ export default function App() {
         .animate-float-heart { animation: float-heart ease-in-out infinite; }
       `}</style>
 
-      {showConfetti && <Confetti />}
+      {showYay && <YayPopup onClose={() => setShowYay(false)} />}
       <FloatingHearts />
       <MusicPlayer />
 
       {/* --- NAVBAR --- */}
-      <nav className="flex flex-wrap justify-between items-center px-4 md:px-8 py-4 md:py-6 max-w-7xl mx-auto gap-4">
-        <div className="flex items-center gap-2">
-          <div className="bg-white p-2 rounded-full shadow-md">
-            <Heart className="w-5 h-5 md:w-6 md:h-6 text-[#FF4D6D] fill-current" />
+      <nav className="px-4 md:px-8 py-4 md:py-6 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-0 mb-4 text-center md:text-left">
+          <div className="flex items-center gap-2 text-[#D00000]">
+            <span className="font-serif text-lg md:text-xl">for you,</span>
+            <span className="font-serif text-lg md:text-xl">misti doi</span>
           </div>
-          <span className="font-serif text-lg md:text-xl text-[#A4161A] tracking-wide">{content.navbar.title}</span>
+          <button className="font-serif text-sm sm:text-base md:text-xl text-[#D00000] hover:text-[#9B2226]">
+            shaws love leter to silve
+          </button>
         </div>
-
+        <div className="h-[2px] w-full bg-[#D00000]"></div>
       </nav>
 
       {/* --- HERO SECTION --- */}
-      <header className="relative max-w-7xl mx-auto px-4 md:px-6 pt-8 md:pt-12 pb-20 md:pb-32 text-center md:text-left">
-        <div className="md:w-2/3 relative z-10">
-          <div className="inline-block bg-white/40 backdrop-blur-sm px-3 md:px-4 py-1 rounded-full text-[#9B2226] font-bold mb-4 md:mb-6 border border-white/50 text-sm md:text-base">
-            {content.hero.tagline}
-          </div>
-          <h1 className="font-serif text-5xl md:text-8xl text-[#D00000] leading-tight mb-4 md:mb-6">
-            {content.hero.heading.line1} <br/>
-            <span className="text-white drop-shadow-[0_4px_0_rgba(208,0,0,0.5)]">{content.hero.heading.line2}</span> <br/>
-            {content.hero.heading.line3}
-          </h1>
-          <p className="text-lg md:text-2xl text-[#9B2226] max-w-lg font-medium md:mx-0 mx-auto">
-            {content.hero.description}
-          </p>
-        </div>
+      <header className="relative max-w-7xl mx-auto px-4 md:px-6 pt-8 sm:pt-10 md:pt-16 pb-12 sm:pb-16 md:pb-24 text-center">
+        <h1 className="font-serif text-4xl sm:text-5xl md:text-8xl text-[#D00000] leading-tight mb-3 sm:mb-4 md:mb-6">
+          {content.hero.heading.line1} <br/>
+          <span className="text-white drop-shadow-[0_4px_0_rgba(208,0,0,0.5)]">{content.hero.heading.line2}</span> <br/>
+          {content.hero.heading.line3}
+        </h1>
+        <p className="text-sm sm:text-base md:text-xl text-[#D00000] font-medium">
+          {content.hero.description}
+        </p>
 
         {/* Floating "3D" Icons (Simulated with Emojis) */}
+        <div className="hidden md:block absolute top-10 left-0 w-1/3 h-full pointer-events-none">
+          <FloatingIcon emoji="💍" className="top-10 left-20 rotate-12" delay={0} />
+          <FloatingIcon emoji="🧸" className="top-40 left-60 -rotate-12" delay={1} />
+          <FloatingIcon emoji="💌" className="bottom-20 left-10 rotate-6" delay={2} />
+          <FloatingIcon emoji="🔐" className="top-60 left-10 -rotate-6" delay={1.5} />
+        </div>
+        
         <div className="hidden md:block absolute top-10 right-0 w-1/3 h-full pointer-events-none">
           <FloatingIcon emoji="🔐" className="top-10 right-20 rotate-12" delay={0} />
           <FloatingIcon emoji="💌" className="top-40 right-60 -rotate-12" delay={1} />
@@ -633,41 +765,48 @@ export default function App() {
       </header>
 
       {/* --- TIMER SECTION --- */}
-      <section className="bg-[#FF8FA3] py-24 relative overflow-hidden">
+      <section className="bg-[#FF8FA3] py-16 md:py-24 relative overflow-hidden">
         <LoveTimer />
         <div className="absolute bottom-10 left-0 right-0 text-center text-white/80 font-serif text-xl">
-          Is what we're sending through the digital space...
         </div>
       </section>
 
       {/* --- CONTENT BLOCKS --- */}
-      <div className="max-w-7xl mx-auto px-6 py-24 space-y-32">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 space-y-20 md:space-y-32">
         
         {/* Block 1: Love Coupon Section */}
-        <div className="flex flex-col md:flex-row items-center gap-12">
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="md:w-1/2 space-y-6">
-            <h2 className="font-serif text-5xl md:text-7xl text-[#A4161A] leading-tight">
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] leading-tight">
               {content.coupon.heading.line1} <br/>
               <span className="text-white drop-shadow-md">{content.coupon.heading.line2}</span> {content.coupon.heading.line3}
             </h2>
-            <p className="text-[#590D22] text-lg font-medium leading-relaxed">
+            <p className="text-[#590D22] text-base sm:text-lg font-medium leading-relaxed">
               {content.coupon.description}
             </p>
           </div>
           
-          <div className="md:w-1/2 flex justify-center relative">
+          <div className="md:w-1/2 flex justify-center relative mt-6 md:mt-0">
             {/* Love Coupon Card - Movie Ticket Style */}
-            <div className="w-72 md:w-80 shadow-[0_20px_50px_rgba(208,0,0,0.4)] relative transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 overflow-hidden flex rounded-lg">
-              {/* Left perforated edge stub */}
-              <div className="w-12 bg-[#E8DCC8] relative flex-shrink-0">
-                {/* Perforated circles */}
-                {[...Array(28)].map((_, i) => (
-                  <div key={i} className="absolute -left-1.5 w-3 h-3 bg-[#FFB3C1] rounded-full" style={{ top: `${i * 3.5}%` }}></div>
-                ))}
+            <div className="w-72 md:w-80 shadow-[0_20px_50px_rgba(208,0,0,0.4)] relative transform rotate-2 md:translate-x-20 hover:rotate-0 hover:scale-105 transition-all duration-500 flex rounded-lg">
+              <div className="absolute -top-7 -right-7 w-24 h-24 rotate-[18deg] drop-shadow-lg">
+                <img
+                  src="/images/deal.png"
+                  alt="Special deal"
+                  className="w-full h-full animate-spin-slow"
+                />
               </div>
-              
-              {/* Main ticket body */}
-              <div className="flex-1 flex flex-col">
+              <div className="flex w-full overflow-hidden rounded-lg">
+                {/* Left perforated edge stub */}
+                <div className="w-12 bg-[#E8DCC8] relative flex-shrink-0">
+                  {/* Perforated circles */}
+                  {[...Array(28)].map((_, i) => (
+                    <div key={i} className="absolute -left-1.5 w-3 h-3 bg-[#FFB3C1] rounded-full" style={{ top: `${i * 3.5}%` }}></div>
+                  ))}
+                </div>
+                
+                {/* Main ticket body */}
+                <div className="flex-1 flex flex-col">
                 {/* Cream top section - Admit One */}
                 <div className="bg-[#F5E6D3] p-6 pb-8 text-center">
                   <div className="text-[10px] font-bold tracking-widest mb-3 text-[#DC143C]">
@@ -725,15 +864,16 @@ export default function App() {
             </div>
           </div>
         </div>
+        </div>
 
         {/* Block 2: Polaroid Wall */}
         <div className="w-full">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-5xl md:text-7xl text-[#A4161A] leading-tight mb-6">
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] leading-tight mb-6">
               {content.photos.heading.line1} <br/>
               <span className="text-white drop-shadow-md">{content.photos.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-lg font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+            <p className="text-[#590D22] text-base sm:text-lg font-medium leading-relaxed max-w-2xl mx-auto mb-8">
               {content.photos.description}
             </p>
 
@@ -741,76 +881,34 @@ export default function App() {
 
           {/* Polaroid Wall Grid */}
           <div className="relative max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8 place-items-center">
-            <div className="transform rotate-[-4deg] hover:rotate-0 transition-all">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1516589178581-a78c85634775?auto=format&fit=crop&q=80&w=400" 
-                caption="First Date" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[3deg] hover:rotate-0 transition-all mt-8">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&q=80&w=400" 
-                caption="Us <3" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[-2deg] hover:rotate-0 transition-all">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&q=80&w=400" 
-                caption="Best Day" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[5deg] hover:rotate-0 transition-all mt-8">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=400" 
-                caption="Forever" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[2deg] hover:rotate-0 transition-all">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400" 
-                caption="Adventure" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[-5deg] hover:rotate-0 transition-all mt-8">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&q=80&w=400" 
-                caption="Silly Us" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[4deg] hover:rotate-0 transition-all">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=400" 
-                caption="Sweet Moments" 
-                rotation={0} 
-              />
-            </div>
-            <div className="transform rotate-[-3deg] hover:rotate-0 transition-all mt-8">
-              <PhotoCard 
-                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=400" 
-                caption="Always" 
-                rotation={0} 
-              />
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 place-items-center">
+            {content.photos.items.map((photo, index) => {
+              const rotations = [[-4, 0], [3, 8], [-2, 0], [5, 8], [2, 0], [-5, 8], [4, 0], [-3, 8]];
+              const [rotation, marginTop] = rotations[index];
+              return (
+                <div key={photo.id} className={`transform rotate-[${rotation}deg] hover:rotate-0 transition-all ${marginTop > 0 ? 'mt-8' : ''}`}>
+                  <PhotoCard 
+                    src={`/images/photo${photo.id}.jpg`} 
+                    caption={photo.caption} 
+                    captionFont="font-handwriting"
+                    rotation={0} 
+                  />
+                </div>
+              );
+            })}
             </div>
           </div>
         </div>
       </div>
 
       {/* --- DIGITAL WISH JAR --- */}
-      <section className="bg-[#FFE5EC] py-24">
-        <div className="max-w-5xl mx-auto px-6">
+      <section className="bg-[#FFE5EC] py-16 md:py-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-5xl md:text-7xl text-[#A4161A] mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] mb-4">
               {content.wishJar.heading.line1} <span className="text-[#D00000]">{content.wishJar.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-lg font-medium max-w-2xl mx-auto">
+            <p className="text-[#590D22] text-base sm:text-lg font-medium max-w-2xl mx-auto">
               {content.wishJar.description}
             </p>
           </div>
@@ -866,13 +964,13 @@ export default function App() {
       </section>
 
       {/* --- INSIDE JOKES SECTION --- */}
-      <section className="bg-gradient-to-b from-[#FFC2D1] to-[#FFE5EC] py-24">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="bg-gradient-to-b from-[#FFC2D1] to-[#FFE5EC] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-5xl md:text-7xl text-[#A4161A] mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#A4161A] mb-4">
               {content.jokes.heading.line1} <span className="text-[#D00000]">{content.jokes.heading.line2}</span>
             </h2>
-            <p className="text-[#590D22] text-lg font-medium max-w-2xl mx-auto">
+            <p className="text-[#590D22] text-base sm:text-lg font-medium max-w-2xl mx-auto">
               {content.jokes.description}
             </p>
           </div>
@@ -892,25 +990,25 @@ export default function App() {
 
 
       {/* --- INTIMATE LETTER SECTION --- */}
-      <section className="bg-gradient-to-b from-[#FFE5EC] to-[#FFC2D1] py-24">
-        <div className="max-w-3xl mx-auto px-6">
-          <div className="bg-gradient-to-b from-[#FFF9F7] to-[#FFFAF8] rounded-lg shadow-2xl p-12 md:p-16 border border-[#FFB3C1]/30 relative">
+      <section className="bg-gradient-to-b from-[#FFE5EC] to-[#FFC2D1] py-16 md:py-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="bg-gradient-to-b from-[#FFF9F7] to-[#FFFAF8] rounded-lg shadow-2xl p-6 sm:p-8 md:p-16 border border-[#FFB3C1]/30 relative">
             {/* Paper texture overlay */}
             <div className="absolute inset-0 rounded-lg opacity-5 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect fill=%22%23D00000%22 width=%22100%22 height=%22100%22/><circle cx=%2250%22 cy=%2250%22 r=%221%22 fill=%22%23ffffff%22/></svg>')] pointer-events-none"></div>
             
             <div className="relative z-10 font-serif text-[#590D22]">
-              <h2 className="font-serif text-4xl md:text-5xl text-[#D00000] mb-8 text-center leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#D00000] mb-6 sm:mb-8 text-center leading-tight">
                 {content.letter.heading}
               </h2>
               
-              <div className="space-y-6 text-lg md:text-xl leading-relaxed font-sans text-[#590D22]">
+              <div className="space-y-4 sm:space-y-6 text-base sm:text-lg md:text-xl leading-relaxed font-sans text-[#590D22] text-justify">
                 {content.letter.paragraphs.map((para, index) => (
                   <p key={index}>{para}</p>
                 ))}
                 
                 <div className="pt-8 text-right text-[#D00000]">
-                  <p className="font-serif text-2xl md:text-3xl italic mb-4">{content.letter.closing}</p>
-                  <p className="font-serif text-2xl md:text-3xl font-bold">{content.letter.signature}</p>
+                  <p className="font-serif text-xl sm:text-2xl md:text-3xl italic mb-4">{content.letter.closing}</p>
+                  <p className="font-serif text-xl sm:text-2xl md:text-3xl font-bold">{content.letter.signature}</p>
                   <p className="text-sm text-[#9B2226] mt-4">{content.letter.date}</p>
                 </div>
               </div>
@@ -920,14 +1018,14 @@ export default function App() {
       </section>
 
       {/* --- FOOTER --- */}
-      <footer className="bg-[#590D22] text-[#FFC2D1] py-12 text-center relative overflow-hidden">
+      <footer className="bg-[#590D22] text-[#FFC2D1] py-10 md:py-12 text-center relative overflow-hidden">
         <div className="relative z-10">
-          <h2 className="font-serif text-3xl mb-4">{content.footer.heading}</h2>
+          <h2 className="font-serif text-2xl md:text-3xl mb-4">{content.footer.heading}</h2>
           <p className="font-sans mb-8">{content.footer.credits}</p>
           <div className="flex justify-center gap-6">
-            <span className="text-2xl hover:scale-125 transition-transform cursor-default">💌</span>
-            <span className="text-2xl hover:scale-125 transition-transform cursor-default">💏</span>
-            <span className="text-2xl hover:scale-125 transition-transform cursor-default">🌹</span>
+            <span className="text-xl sm:text-2xl hover:scale-125 transition-transform cursor-default">💌</span>
+            <span className="text-xl sm:text-2xl hover:scale-125 transition-transform cursor-default">💏</span>
+            <span className="text-xl sm:text-2xl hover:scale-125 transition-transform cursor-default">🌹</span>
           </div>
         </div>
         
