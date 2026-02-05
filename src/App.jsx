@@ -502,6 +502,7 @@ const MusicPlayer = () => {
               fill="none"
               strokeDasharray="300"
               strokeDashoffset={300 - (progress / 100) * 300}
+              style={{ transition: 'stroke-dashoffset 0.05s linear' }}
             />
             <defs>
               <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -512,7 +513,7 @@ const MusicPlayer = () => {
             </defs>
           </svg>
           <div 
-            className="absolute top-1/2 w-2.5 h-2.5 bg-[#FFE5EC] rounded-full shadow-lg animate-bob"
+            className="absolute top-1/2 w-2.5 h-2.5 bg-[#FFE5EC] rounded-full shadow-lg animate-bob transition-all duration-75 ease-linear"
             style={{ 
               left: `calc(${progress}% - 5px)`,
               transform: 'translateY(-50%)'
@@ -522,7 +523,7 @@ const MusicPlayer = () => {
             type="range" 
             min="0" 
             max="100" 
-            step="0.1"
+            step="0.01"
             value={progress}
             onChange={handleProgressChange}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
