@@ -942,7 +942,7 @@ export default function App() {
           <button className={`font-serif text-sm sm:text-base md:text-xl transition-colors ${
             isDarkMode ? 'text-[#FFC2D1] hover:text-[#FFE5EC]' : 'text-[#D00000] hover:text-[#9B2226]'
           }`}>
-            shaws love letter to silve
+            shaw's love letter to silve
           </button>
         </div>
         <div className={`h-[2px] w-full ${
