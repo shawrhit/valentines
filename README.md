@@ -8,7 +8,7 @@ A personalized, fully responsive Valentine's Day website featuring an interactiv
 - **🌓 Dark/Light Mode Toggle**: Beautiful theme switcher with smooth transitions between sophisticated dark and playful light themes
 - **📸 Polaroid Photo Gallery**: Handwritten captions with polaroid-style cards and hover effects
 - **💖 Love Timer**: Real-time countdown showing days, hours, and heartbeats since your anniversary with concentric circle animations
-- **💌 Love Letter**: Personalized letter with Bengali phrases and elegant typography
+- **✍️ Sequential Typewriter Letter**: Grapheme-aware animated typing with mixed English and Bengali support, viewport-triggered animation, and sentence pauses
 - **🎫 Love Coupon**: Movie ticket-style redeemable coupon for hugs, kisses, and attention
 - **🫙 Digital Wish Jar**: Supabase-powered wish collection with persistent storage
 - **🎭 Inside Jokes**: Scratchable cards revealing personal memories
@@ -27,6 +27,7 @@ A personalized, fully responsive Valentine's Day website featuring an interactiv
 - **Yeseva One** - Serif/cursive for headings
 - **DM Sans** - Sans-serif for body text
 - **The Girl Next Door** - Handwriting style for photo captions
+- **Hind Siliguri** - Bengali font for proper ligature rendering in love letter
 
 ## 📁 Project Structure
 
@@ -185,7 +186,20 @@ Toggle between modes with the ☀️/🌙 button in the top-right corner. All co
 - **float**: Floating hearts and emoji animations (6-second cycles)
 - **pulse-slow**: Gentle heartbeat effect on timer (3-second pulse)
 - **float-heart**: Decorative background heart animations with varied timing
+- **typewriter-blink**: Blinking cursor animation for sequential typing effect
 - **Scratchable cards**: HTML5 Canvas-based touch/mouse-interactive reveal effect
+
+## ✍️ Sequential Typewriter System
+
+The love letter features a sophisticated typewriter animation that handles mixed-language content:
+
+- **Grapheme-Aware Typing**: Uses `Intl.Segmenter` API to properly handle Bengali ligatures and complex Unicode characters
+- **Sequential Paragraphs**: Each paragraph types only after the previous one completes
+- **Smart Pauses**: 500ms at commas, 1000ms at periods/Bengali dari (।) for natural reading rhythm
+- **Viewport Trigger**: Animation starts only when letter scrolls into view (35% threshold)
+- **Blinking Cursor**: Visual typing indicator that disappears when animation completes
+- **Stable Layout**: Minimum height prevents layout shift during typing
+- **Bengali Support**: Hind Siliguri font ensures proper rendering of complex ligatures
 
 ## 🎵 Music Player Details
 
@@ -244,6 +258,13 @@ npm run preview  # Preview production build locally
 npm run lint     # Run ESLint checks
 ```
 
+### Production Build Stats
+- **Total Size**: 27.41 MB
+  - JavaScript: 393 KB (gzipped: 117 KB)
+  - CSS: 43 KB (gzipped: 7.6 KB)
+  - Images: 2.13 MB
+  - Music: 24.86 MB (4 songs)
+
 ## 🚢 Deployment
 
 ### Build for Production
@@ -295,6 +316,7 @@ npm run build
 - `ValentinePopup` - Initial interactive modal with mouse-tracking "No" button
 - `YayPopup` - Celebration modal with confetti burst animation
 - `YayConfetti` - 320 animated confetti particles with physics simulation
+- `SequentialTypewriter` - Grapheme-aware paragraph-by-paragraph typing with viewport trigger
 - `FloatingIcon` - Reusable floating emoji with customizable delays
 - `LoveTimer` - Anniversary counter with theme-aware colors
 - `PhotoCard` - Polaroid-style photo with tape effect and caption
@@ -341,6 +363,13 @@ Key documentation locations:
 
 ## 🔄 Recent Updates (v2.0.0)
 
+**Sequential Typewriter (February 2026):**
+- Grapheme-aware typing animation using Intl.Segmenter API
+- Proper Bengali ligature support with Hind Siliguri font
+- Viewport-triggered animation with IntersectionObserver
+- Smart sentence pauses for natural reading rhythm
+- Blinking cursor with stable layout (no content jumping)
+
 **Theme System:**
 - Added dark/light mode toggle with smooth transitions
 - Conditional theming throughout all sections
@@ -358,11 +387,12 @@ Key documentation locations:
 - Full-width layouts on mobile
 - Optimized spacing and padding for small screens
 
-**Code Quality:**
+**Code Quality & Production:**
 - Comprehensive JSDoc documentation
 - Performance optimizations (GPU acceleration, event cleanup)
-- Better semantic HTML structure
-- Accessibility improvements
+- Production build: 27.41 MB (393 KB JS, 43 KB CSS)
+- Removed unused imports and boilerplate files
+- Better semantic HTML structure and accessibility
 
 ## 💝 License
 
