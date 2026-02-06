@@ -57,6 +57,126 @@ const supabaseUrl = 'https://btaybuyzqtgbqvkwluwy.supabase.co';
 const supabaseAnonKey = 'sb_publishable_syqfVzHNqwiQbGzmmFTf7w_aIKTN0lI';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+const letterTypewriterParagraphs = [
+  "\"Hey, I like you.\"",
+  "\"I like you too, I wanna know so much about you.\"",
+  "Our journey definitely didn't start with just those words, but they removed the last barrier between us. From that moment on, we could finally be whatever we wanted to be. And somewhere along the way, 'I like you' quietly turned into ভালো লাগার সেই সহজ মুহূর্তগুলো কখন যে গভীর ভালোবাসায় মিশে গেল, টেরও পাইনি।",
+  "From those first texts and photos to voice notes, long calls, and finally our confessions, we have come so far yet grown so close. Every little step brought us nearer, and now I can truly say, তুমি এখন আমার সেই ঠিকানা, যেখানে আমি বারবার ফিরে আসতে চাই। You mean so much to me.",
+  "I built this entire website just for you because a regular card wouldn't cut it. Every day with you feels like a new adventure. From the small moments we share to the big dreams we chase, you make everything brighter. তোমার উপস্থিতিতেই আমার পৃথিবীটা পূর্ণতা পায়।",
+  "I am so incredibly grateful for you. You gave me everything I ever wanted and dreamt of. You make me feel things I never thought I could feel, and you make me do things I never thought I would do. Thank you for choosing me and accepting me for exactly who I am. আমার সব অপূর্ণতা নিয়ে আমাকে আপন করে নেওয়ার জন্য কৃতজ্ঞ।",
+  "They say, 'Don't accept your lover as they are; instead, gradually change them to their best possible form.' You have truly made the best out of me, and I am so thankful for that growth. With you, I feel like a better version of myself. তোমার ছোঁয়ায় আমার অগোছালো জীবনটাও একটা সুন্দর গল্প মনে হয়।",
+  "I love your smile. You are my favorite notification and my favorite person. হাজারো ভিড়েও আমার চোখ শুধু তোমাকেই খোঁজে। Here's to us, to more memories, and to forever.",
+];
+
+const graphemeSegmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+  ? new Intl.Segmenter('bn', { granularity: 'grapheme' })
+  : null;
+
+const getGraphemes = (text) => {
+  if (graphemeSegmenter) {
+    return Array.from(graphemeSegmenter.segment(text), (part) => part.segment);
+  }
+
+  return Array.from(text);
+};
+
+const getPauseDelay = (char) => {
+  if (char === ',') {
+    return 500;
+  }
+
+  if (char === '.' || char === '!' || char === '?' || char === '।') {
+    return 1000;
+  }
+
+  return 0;
+};
+
+const SequentialTypewriter = ({ paragraphs, className, minHeightClassName }) => {
+  const containerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentGraphemeIndex, setCurrentGraphemeIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isFinished, setIsFinished] = useState(false);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isFinished) {
+      return;
+    }
+
+    const currentParagraph = paragraphs[currentIndex] || '';
+    const graphemes = getGraphemes(currentParagraph);
+
+    if (currentGraphemeIndex >= graphemes.length) {
+      if (currentIndex >= paragraphs.length - 1) {
+        setIsFinished(true);
+        return;
+      }
+
+      const timeoutId = setTimeout(() => {
+        setCurrentIndex((prev) => prev + 1);
+        setCurrentGraphemeIndex(0);
+        setTypedText('');
+      }, 350);
+
+      return () => clearTimeout(timeoutId);
+    }
+
+    const nextChar = graphemes[currentGraphemeIndex];
+    const delay = 32 + getPauseDelay(nextChar);
+    const timeoutId = setTimeout(() => {
+      setTypedText((prev) => prev + nextChar);
+      setCurrentGraphemeIndex((prev) => prev + 1);
+    }, delay);
+
+    return () => clearTimeout(timeoutId);
+  }, [currentGraphemeIndex, currentIndex, isFinished, isVisible, paragraphs]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`${minHeightClassName || 'min-h-[360px] sm:min-h-[460px]'} ${className || ''}`}
+    >
+      {paragraphs.map((para, index) => {
+        const isCurrent = index === currentIndex;
+        const isComplete = index < currentIndex;
+        const visibleText = isComplete ? para : isCurrent ? typedText : '';
+
+        return (
+          <p key={index} className="whitespace-pre-wrap">
+            {visibleText}
+            {isCurrent && !isFinished ? <span className="typewriter-cursor">|</span> : null}
+          </p>
+        );
+      })}
+    </div>
+  );
+};
+
 /**
  * ValentinePopup Component
  * 
@@ -1256,12 +1376,13 @@ export default function App() {
                 {content.letter.heading}
               </h2>
               
-              <div className={`space-y-4 sm:space-y-6 text-base sm:text-lg md:text-xl leading-relaxed font-sans text-justify ${
+              <div className={`space-y-4 sm:space-y-6 text-base sm:text-lg md:text-xl leading-relaxed font-bengali text-justify ${
                 isDarkMode ? 'text-[#FFC2D1]' : 'text-[#590D22]'
               }`}>
-                {content.letter.paragraphs.map((para, index) => (
-                  <p key={index}>{para}</p>
-                ))}
+                <SequentialTypewriter
+                  paragraphs={letterTypewriterParagraphs}
+                  className="space-y-4 sm:space-y-6"
+                />
                 
                 <div className={`pt-8 text-right ${
                   isDarkMode ? 'text-[#FFE5EC]' : 'text-[#D00000]'

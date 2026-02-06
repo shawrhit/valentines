@@ -1,1 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
 @import "tailwindcss";
+
+.font-bengali {
+	font-family: "Hind Siliguri", "Noto Sans Bengali", serif;
+}
+
+.typewriter-cursor {
+	display: inline-block;
+	margin-left: 2px;
+	animation: typewriter-blink 1s step-end infinite;
+}
+
+@keyframes typewriter-blink {
+	0%,
+	50% {
+		opacity: 1;
+	}
+	50.01%,
+	100% {
+		opacity: 0;
+	}
+}
