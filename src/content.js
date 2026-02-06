@@ -95,7 +95,7 @@ export const content = {
       { id: 5, caption: "Her Eyes" },
       { id: 6, caption: "Mon Amour" },
       { id: 7, caption: "<3" },
-      { id: 8, caption: "Always" },
+      { id: 8, caption: "My Queen" },
     ],
   },
 
