@@ -41,7 +41,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { Heart, ArrowRight, X, Play, Pause, Volume2 } from 'lucide-react';
+import { ArrowRight, X, Play, Pause, Volume2 } from 'lucide-react';
 import { content } from './content';
 
 /**
