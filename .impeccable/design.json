@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T06:56:07+00:00",
+  "title": "Design System: Shaw's Love Letter to Silve",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#3b3152",
+        "oklch": "oklch(33.9% 0.058 297)",
+        "tonalRamp": [
+          "#0d0818",
+          "#29223a",
+          "#483f5f",
+          "#6a5e88",
+          "#8d82ab",
+          "#b1a8cb",
+          "#d3ccea",
+          "#f0ebfe"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Plum",
+        "canonical": "#675e7f",
+        "oklch": "oklch(50.3% 0.053 297)",
+        "tonalRamp": [
+          "#0d0817",
+          "#282238",
+          "#483f5d",
+          "#695f85",
+          "#8c82a8",
+          "#b1a8c9",
+          "#d3cce8",
+          "#f0ebfe"
+        ]
+      },
+      "stock": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#fffbf6",
+        "oklch": "oklch(99.0% 0.008 74)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292622",
+          "#484440",
+          "#696561",
+          "#8c8884",
+          "#b1ada9",
+          "#d4d0cb",
+          "#f2eee9"
+        ]
+      },
+      "stock-2": {
+        "role": "neutral",
+        "displayName": "Paper Crease",
+        "canonical": "#f1e9f4",
+        "oklch": "oklch(94.3% 0.017 317)",
+        "tonalRamp": [
+          "#0d0a0e",
+          "#2a242c",
+          "#49424c",
+          "#6b626f",
+          "#8f8592",
+          "#b3abb6",
+          "#d5ced7",
+          "#f2ecf4"
+        ]
+      },
+      "pink": {
+        "role": "primary",
+        "displayName": "Lily Pink",
+        "canonical": "#f6c4d6",
+        "oklch": "oklch(86.9% 0.061 355)",
+        "tonalRamp": [
+          "#16050c",
+          "#381c28",
+          "#5e3747",
+          "#865568",
+          "#aa798b",
+          "#cba0b0",
+          "#eac6d2",
+          "#fee8ef"
+        ]
+      },
+      "pink-ink": {
+        "role": "primary",
+        "displayName": "Rose Marker",
+        "canonical": "#9e3f68",
+        "oklch": "oklch(50.8% 0.133 356)",
+        "tonalRamp": [
+          "#1f000c",
+          "#490528",
+          "#761e47",
+          "#a53769",
+          "#cb608c",
+          "#ea8db0",
+          "#fcbcd3",
+          "#ffe7ef"
+        ]
+      },
+      "ultra": {
+        "role": "secondary",
+        "displayName": "Periwinkle Print",
+        "canonical": "#5753b0",
+        "oklch": "oklch(49.5% 0.144 282)",
+        "tonalRamp": [
+          "#09012d",
+          "#21195a",
+          "#3c358b",
+          "#5a54bf",
+          "#7c7ae3",
+          "#a1a3fd",
+          "#c9ccfe",
+          "#ebedff"
+        ]
+      },
+      "ultra-soft": {
+        "role": "secondary",
+        "displayName": "Soft Periwinkle",
+        "canonical": "#cdc5f1",
+        "oklch": "oklch(84.4% 0.061 293)",
+        "tonalRamp": [
+          "#0c0819",
+          "#27223b",
+          "#463f62",
+          "#685e8b",
+          "#8b82ae",
+          "#afa8ce",
+          "#d2ccec",
+          "#efecfd"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "#3d7a4d",
+        "oklch": "oklch(52.6% 0.095 151)",
+        "tonalRamp": [
+          "#001102",
+          "#003012",
+          "#16522a",
+          "#2e7744",
+          "#589b68",
+          "#86be92",
+          "#b1deba",
+          "#d5fadb"
+        ]
+      },
+      "lavender": {
+        "role": "neutral",
+        "displayName": "Lavender Ground",
+        "canonical": "#ece6fb",
+        "oklch": "oklch(93.6% 0.029 299)",
+        "tonalRamp": [
+          "#0c0a11",
+          "#282430",
+          "#474252",
+          "#686277",
+          "#8b859a",
+          "#b0abbc",
+          "#d2cedd",
+          "#f0ecf9"
+        ]
+      },
+      "lavender-spine": {
+        "role": "neutral",
+        "displayName": "Lavender Spine",
+        "canonical": "#f6c4d6",
+        "oklch": "oklch(86.9% 0.061 355)",
+        "tonalRamp": [
+          "#16050c",
+          "#381c28",
+          "#5e3747",
+          "#865568",
+          "#aa798b",
+          "#cba0b0",
+          "#eac6d2",
+          "#fee8ef"
+        ]
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Mint Ground",
+        "canonical": "#ddf2e6",
+        "oklch": "oklch(94.2% 0.027 161)",
+        "tonalRamp": [
+          "#060d09",
+          "#1d2a23",
+          "#394a40",
+          "#576c60",
+          "#7a8f83",
+          "#a1b3a9",
+          "#c6d5cd",
+          "#e6f2eb"
+        ]
+      },
+      "mint-spine": {
+        "role": "neutral",
+        "displayName": "Mint Spine",
+        "canonical": "#b2e0c5",
+        "oklch": "oklch(86.7% 0.061 159)",
+        "tonalRamp": [
+          "#001006",
+          "#0f2d1e",
+          "#274f3a",
+          "#417258",
+          "#66967b",
+          "#91b9a2",
+          "#b9dac7",
+          "#dbf6e6"
+        ]
+      },
+      "butter": {
+        "role": "neutral",
+        "displayName": "Butter Ground",
+        "canonical": "#fcf3d4",
+        "oklch": "oklch(96.3% 0.042 94)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2c2614",
+          "#4c452c",
+          "#6f6647",
+          "#92896a",
+          "#b6ae94",
+          "#d7d1bb",
+          "#f4efdd"
+        ]
+      },
+      "butter-spine": {
+        "role": "neutral",
+        "displayName": "Butter Spine",
+        "canonical": "#f1d98c",
+        "oklch": "oklch(88.8% 0.100 93)",
+        "tonalRamp": [
+          "#110a00",
+          "#302500",
+          "#534304",
+          "#7b6406",
+          "#a08731",
+          "#c2ad6a",
+          "#e1d09b",
+          "#fceec2"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky Ground",
+        "canonical": "#dfeafa",
+        "oklch": "oklch(93.4% 0.025 258)",
+        "tonalRamp": [
+          "#070b11",
+          "#212730",
+          "#3d4652",
+          "#5c6777",
+          "#7f8a9a",
+          "#a5afbc",
+          "#cad2dd",
+          "#e8eff8"
+        ]
+      },
+      "sky-spine": {
+        "role": "neutral",
+        "displayName": "Sky Spine",
+        "canonical": "#b7cef1",
+        "oklch": "oklch(84.6% 0.055 259)",
+        "tonalRamp": [
+          "#040b19",
+          "#19273b",
+          "#344661",
+          "#50678a",
+          "#738aad",
+          "#9bafce",
+          "#c1d2ec",
+          "#e5efff"
+        ]
+      },
+      "peach": {
+        "role": "neutral",
+        "displayName": "Peach Ground",
+        "canonical": "#fde5da",
+        "oklch": "oklch(93.8% 0.030 46)",
+        "tonalRamp": [
+          "#110905",
+          "#30231d",
+          "#534038",
+          "#776056",
+          "#9b8479",
+          "#bda9a0",
+          "#decdc5",
+          "#f9ebe5"
+        ]
+      },
+      "peach-spine": {
+        "role": "neutral",
+        "displayName": "Peach Spine",
+        "canonical": "#f5c1ab",
+        "oklch": "oklch(85.2% 0.067 44)",
+        "tonalRamp": [
+          "#180501",
+          "#3b1d10",
+          "#623928",
+          "#8b5741",
+          "#af7b65",
+          "#cfa28f",
+          "#eec8b8",
+          "#ffe9e1"
+        ]
+      },
+      "blush": {
+        "role": "neutral",
+        "displayName": "Blush Ground",
+        "canonical": "#fce3ec",
+        "oklch": "oklch(93.9% 0.030 354)",
+        "tonalRamp": [
+          "#11080c",
+          "#302227",
+          "#523f46",
+          "#765e67",
+          "#9a828a",
+          "#bca7af",
+          "#ddcbd2",
+          "#f9eaef"
+        ]
+      },
+      "blush-spine": {
+        "role": "neutral",
+        "displayName": "Blush Spine",
+        "canonical": "#f3bdd1",
+        "oklch": "oklch(85.2% 0.067 354)",
+        "tonalRamp": [
+          "#17040c",
+          "#3a1b28",
+          "#603647",
+          "#885369",
+          "#ac778c",
+          "#ce9fb0",
+          "#ecc4d3",
+          "#fee8ef"
+        ]
+      },
+      "lilac": {
+        "role": "neutral",
+        "displayName": "Lilac Ground",
+        "canonical": "#ebe3f8",
+        "oklch": "oklch(92.8% 0.029 303)",
+        "tonalRamp": [
+          "#0d0911",
+          "#292430",
+          "#484252",
+          "#6a6276",
+          "#8d8599",
+          "#b1aabc",
+          "#d4cedd",
+          "#f1ecf8"
+        ]
+      },
+      "lilac-spine": {
+        "role": "neutral",
+        "displayName": "Lilac Spine",
+        "canonical": "#ccbdef",
+        "oklch": "oklch(82.7% 0.071 299)",
+        "tonalRamp": [
+          "#0e071a",
+          "#2a203d",
+          "#4a3d64",
+          "#6c5b8e",
+          "#8f7fb2",
+          "#b3a6d1",
+          "#d5caef",
+          "#f0ebff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Printed Display",
+        "purpose": "Track headings in bold J-card capitals."
+      },
+      "headline": {
+        "displayName": "Marker Headline",
+        "purpose": "Sticker dedication, letter greeting, ticket title."
+      },
+      "title": {
+        "displayName": "Printed Title",
+        "purpose": "Small printed headings, spine numbers and the deck SIDE label."
+      },
+      "body": {
+        "displayName": "Typed Liner Notes",
+        "purpose": "Ledes and running text, max 52ch."
+      },
+      "letter": {
+        "displayName": "Typed Letter",
+        "purpose": "The typewriter letter, max 68ch."
+      },
+      "label": {
+        "displayName": "Typed Label",
+        "purpose": "Notes, artist names, form messages."
+      },
+      "numeral": {
+        "displayName": "Printed Numerals",
+        "purpose": "Timer digits and deck counter, tabular."
+      },
+      "bengali": {
+        "displayName": "Bengali",
+        "purpose": "Whole Bengali blocks; also the per-glyph fallback in every stack."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticker",
+        "value": "0 22px 44px -16px rgba(59,49,82,0.35), 0 2px 4px rgba(59,49,82,0.12)",
+        "purpose": "Label sticker over the lilies."
+      },
+      {
+        "name": "ticket",
+        "value": "0 28px 50px -18px rgba(59,49,82,0.45), 0 2px 6px rgba(59,49,82,0.15)",
+        "purpose": "Coupon ticket."
+      },
+      {
+        "name": "card",
+        "value": "0 20px 36px -18px rgba(59,49,82,0.4)",
+        "purpose": "Scratch cards."
+      },
+      {
+        "name": "print",
+        "value": "0 10px 20px -12px rgba(59,49,82,0.45)",
+        "purpose": "Photo prints; the deck cover uses 0 6px 14px -6px at 0.4."
+      },
+      {
+        "name": "stamp",
+        "value": "0 8px 16px -8px rgba(59,49,82,0.45)",
+        "purpose": "No expiry stamp on the ticket."
+      },
+      {
+        "name": "digit-tile",
+        "value": "inset 0 8px 10px -8px rgba(59,49,82,0.35), inset 0 -8px 10px -8px rgba(59,49,82,0.35), 0 1px 0 rgba(59,49,82,0.08)",
+        "purpose": "Recessed timer digit tiles."
+      },
+      {
+        "name": "fold",
+        "value": "linear-gradient(to right, transparent calc(100% - 1px), rgba(59,49,82,0.16) calc(100% - 1px))",
+        "purpose": "J-card crease on a panel's right edge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances and state transitions."
+      },
+      {
+        "name": "sticker-in",
+        "value": "900ms ease-out, 4.5s delay on desktop; from translate 0 -24px, rotate -9deg, blur 6px",
+        "purpose": "Sticker arrival as the lilies open."
+      },
+      {
+        "name": "flip",
+        "value": "600ms ease-out; from rotateX(90deg)",
+        "purpose": "Deck SIDE label change at the wish jar."
+      },
+      {
+        "name": "reel",
+        "value": "3.2s linear infinite rotate -360deg, paused when music pauses",
+        "purpose": "Deck reels."
+      },
+      {
+        "name": "ticket-straighten",
+        "value": "rotate to 0deg, 500ms ease-out",
+        "purpose": "Ticket hover."
+      },
+      {
+        "name": "wish-in",
+        "value": "700ms ease-out; from translate 0 -10px, blur 4px",
+        "purpose": "A new wish entering the list."
+      },
+      {
+        "name": "button-press",
+        "value": "translate 0 2px, 160ms",
+        "purpose": "Active state on printed buttons."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms",
+        "purpose": "Everything settles immediately under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "767px"
+      },
+      {
+        "name": "grid-step",
+        "value": "900px"
+      },
+      {
+        "name": "deck-volume",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary printed action: drop a wish.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn--solid\">Drop it in the jar</button></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{font-family:var(--f-print);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-size:1.35rem;padding:0.55rem 1.6rem;border:3px solid var(--ink);border-radius:0;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;transition:background-color 160ms,color 160ms,translate 160ms var(--ease-out);} .ds-btn:hover{background:var(--stock-2);} .ds-btn:active{translate:0 2px;} .ds-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px;} .ds-btn:disabled{opacity:0.5;cursor:not-allowed;} .ds-ground{background:var(--lilac);color:var(--ink);padding:1.75rem;} .ds-btn--solid{background:var(--ink);color:var(--stock);} .ds-btn--solid:hover{background:var(--ultra);border-color:var(--ultra);}"
+    },
+    {
+      "name": "Pink Button",
+      "kind": "button",
+      "refersTo": "button-pink",
+      "description": "Soft rose action, such as rewind at the end of the tape.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn--pink\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg> Rewind</button></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{font-family:var(--f-print);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-size:1.35rem;padding:0.55rem 1.6rem;border:3px solid var(--ink);border-radius:0;color:var(--ink);background:transparent;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;transition:background-color 160ms,color 160ms,translate 160ms var(--ease-out);} .ds-btn:hover{background:var(--stock-2);} .ds-btn:active{translate:0 2px;} .ds-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px;} .ds-btn:disabled{opacity:0.5;cursor:not-allowed;} .ds-ground{background:var(--lavender);color:var(--ink);padding:1.75rem;} .ds-btn--pink{background:var(--pink);border-color:var(--ink);color:var(--ink);} .ds-btn--pink:hover{background:var(--stock);border-color:var(--stock);}"
+    },
+    {
+      "name": "Deck",
+      "kind": "nav",
+      "refersTo": "deck",
+      "description": "Cream tape deck: side label, square transport buttons, solid main play, lilac counter.",
+      "html": "<div class=\"ds-deck\"><span class=\"ds-side\">SIDE A</span><button class=\"ds-icon\" aria-label=\"Previous\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"19 20 9 12 19 4 19 20\"/><line x1=\"5\" x2=\"5\" y1=\"19\" y2=\"5\"/></svg></button><button class=\"ds-icon ds-icon--main\" aria-label=\"Pause\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\"/></svg></button><button class=\"ds-icon\" aria-label=\"Next\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"5 4 15 12 5 20 5 4\"/><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"/></svg></button><span class=\"ds-counter\">0:02</span></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-deck{display:flex;align-items:center;gap:0.9rem;background:var(--stock);color:var(--ink);border-top:5px solid var(--ultra-soft);height:88px;padding:0 1.5rem;} .ds-side{font-family:var(--f-print);font-weight:700;color:var(--ultra);font-size:2.9rem;line-height:1;margin-right:auto;} .ds-icon{width:44px;height:44px;display:inline-grid;place-items:center;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color 150ms,color 150ms;} .ds-icon:hover{background:var(--ink);color:var(--stock);} .ds-icon:focus-visible{outline:2px solid var(--green);outline-offset:3px;} .ds-icon--main{width:52px;height:52px;background:var(--ink);color:var(--stock);} .ds-icon--main:hover{background:var(--ultra);border-color:var(--ultra);} .ds-counter{font-family:var(--f-print);font-weight:700;font-size:2.1rem;letter-spacing:0.18em;background:var(--lilac);color:var(--ink);padding:0.2rem 0.4rem 0.2rem 0.6rem;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Track and Spine",
+      "kind": "custom",
+      "refersTo": "spine",
+      "description": "A track on its pastel ground with the deeper spine: printed number and marker title, read bottom to top.",
+      "html": "<div class=\"ds-track ds-tone-mint\"><div class=\"ds-spine\"><span class=\"ds-no\">02</span><span class=\"ds-title\">known you for</span></div><div class=\"ds-body\"><h2 class=\"ds-display\">I have known you for</h2></div></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-tone-mint{--ground:var(--mint);--spine-bg:var(--mint-spine);} .ds-track{display:grid;grid-template-columns:88px 1fr;background:var(--ground);color:var(--ink);min-height:320px;} .ds-spine{background:var(--spine-bg);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:1.25rem;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;} .ds-no{font-family:var(--f-print);font-weight:700;font-size:2rem;letter-spacing:0.04em;} .ds-title{font-family:var(--f-marker);font-size:1.6rem;line-height:1;} .ds-body{padding:3rem 2rem;} .ds-display{font-family:var(--f-print);font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.92;font-size:3.5rem;margin:0;}"
+    },
+    {
+      "name": "Label Sticker",
+      "kind": "card",
+      "refersTo": "sticker",
+      "description": "Rotated cream paper on the lavender ground carrying the dedication.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-sticker\"><h3 class=\"ds-q\">Will you be mine, always?</h3><p class=\"ds-lede\">A mixtape, made by hand.</p><a class=\"ds-cue\" href=\"#\">Track 02 &darr;</a></div></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ground{background:var(--lavender);padding:3rem;} .ds-sticker{background:var(--stock);color:var(--ink);padding:1.75rem 2rem 1.6rem;max-width:440px;rotate:-2.5deg;box-shadow:0 22px 44px -16px rgba(var(--shadow),0.35),0 2px 4px rgba(var(--shadow),0.12);font-family:var(--f-typed);} .ds-q{font-family:var(--f-marker);font-weight:400;color:var(--pink-ink);font-size:2rem;line-height:1.45;margin:0;} .ds-lede{font-size:1.05rem;line-height:1.6;margin:0.75rem 0 1.4rem;} .ds-cue{color:var(--ultra);text-decoration:underline;text-underline-offset:5px;} .ds-cue:focus-visible{outline:2px solid var(--green);outline-offset:3px;}"
+    },
+    {
+      "name": "Coupon Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Cream paper printed in periwinkle with a punched dashed stub and a No expiry stamp; straightens on hover.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-ticket\"><div class=\"ds-stub\"></div><div class=\"ds-tbody\"><span class=\"ds-admit\">ADMIT ONE</span><h3 class=\"ds-ttitle\">To My Heart</h3><div class=\"ds-item\">Unlimited Hugs<span class=\"ds-dots\"></span><b>&infin;</b></div></div><div class=\"ds-stamp\"><span>no</span><span>expiry</span></div></div></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ground{background:var(--butter);padding:3rem 3.5rem 2rem 2rem;} .ds-ticket{position:relative;display:grid;grid-template-columns:44px 1fr;max-width:380px;background:var(--stock);color:var(--ultra);rotate:1.5deg;box-shadow:0 28px 50px -18px rgba(var(--shadow),0.45),0 2px 6px rgba(var(--shadow),0.15);transition:rotate 500ms var(--ease-out);} .ds-ticket:hover{rotate:0deg;} .ds-stub{border-right:2px dashed var(--ultra);background:radial-gradient(circle at 0 12px,var(--stock-2) 7px,transparent 7.5px) 0 0/100% 24px repeat-y;} .ds-tbody{padding:1.75rem;} .ds-admit{display:inline-block;border:2px solid var(--ultra);padding:0.3rem 0.9rem;font-family:var(--f-print);font-weight:700;letter-spacing:0.15em;} .ds-ttitle{font-family:var(--f-marker);font-weight:400;color:var(--pink-ink);font-size:2.1rem;line-height:1.4;margin:0.6rem 0 0;} .ds-item{display:flex;align-items:baseline;gap:0.5rem;padding:0.45rem 0;font-family:var(--f-typed);color:var(--ink);} .ds-dots{flex:1;border-bottom:2px dotted rgba(87,83,176,0.4);} .ds-item b{font-family:var(--f-print);font-size:1.5rem;color:var(--ultra);} .ds-stamp{position:absolute;right:-22px;top:-30px;width:96px;height:96px;border-radius:50%;border:3px double var(--ultra);color:var(--ultra);background:var(--stock);display:grid;place-content:center;text-align:center;rotate:14deg;font-family:var(--f-print);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;line-height:1.05;font-size:1rem;box-shadow:0 8px 16px -8px rgba(var(--shadow),0.45);}"
+    },
+    {
+      "name": "Lined Field",
+      "kind": "input",
+      "refersTo": "lined-field",
+      "description": "Ruled paper textarea for wishes.",
+      "html": "<div class=\"ds-ground\"><label class=\"ds-label\" for=\"ds-wish\">Write your wish</label><textarea id=\"ds-wish\" class=\"ds-lined\" placeholder=\"e.g. A cozy movie night\"></textarea></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ground{background:var(--lilac);color:var(--ink);padding:1.75rem;} .ds-label{display:block;font-family:var(--f-typed);color:var(--ink);margin-bottom:0.6rem;} .ds-lined{width:100%;min-height:8.4rem;resize:vertical;font-family:var(--f-typed);font-size:1.1rem;line-height:2.1rem;padding:0 0.25rem;color:var(--ink);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.1rem - 1px),rgba(87,83,176,0.3) calc(2.1rem - 1px),rgba(87,83,176,0.3) 2.1rem);border:0;border-radius:0;caret-color:var(--pink-ink);} .ds-lined:focus{outline:none;background-color:rgba(255,251,246,0.6);}"
+    },
+    {
+      "name": "Timer Digits",
+      "kind": "custom",
+      "refersTo": "counter-digit",
+      "description": "Printed plum numerals in recessed cream tiles; the live row turns leaf green.",
+      "html": "<div class=\"ds-ground\"><span class=\"ds-d\">5</span><span class=\"ds-d\">6</span><span class=\"ds-d\">1</span><div style=\"height:12px\"></div><span class=\"ds-d ds-live\">9</span><span class=\"ds-d ds-live\">7</span><span class=\"ds-d ds-live\">6</span></div>",
+      "css": ":host{--ink:#3b3152;--ink-soft:#675e7f;--stock:#fffbf6;--stock-2:#f1e9f4;--pink:#f6c4d6;--pink-ink:#9e3f68;--ultra:#5753b0;--ultra-soft:#cdc5f1;--green:#3d7a4d;--shadow:59,49,82;--lavender:#ece6fb;--lavender-spine:#f6c4d6;--mint:#ddf2e6;--mint-spine:#b2e0c5;--butter:#fcf3d4;--butter-spine:#f1d98c;--sky:#dfeafa;--sky-spine:#b7cef1;--peach:#fde5da;--peach-spine:#f5c1ab;--blush:#fce3ec;--blush-spine:#f3bdd1;--lilac:#ebe3f8;--lilac-spine:#ccbdef;--f-typed:'Special Elite','Hind Siliguri','Courier New',monospace;--f-marker:'Rock Salt','Hind Siliguri',cursive;--f-print:'Archivo Narrow','Hind Siliguri','Arial Narrow',sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ground{background:var(--mint);color:var(--ink);padding:1.75rem;} .ds-d{display:inline-block;margin-right:6px;font-family:var(--f-print);font-weight:700;font-size:3.5rem;line-height:1;width:0.8em;padding:0.12em 0;text-align:center;background:var(--stock);color:var(--ink);box-shadow:inset 0 8px 10px -8px rgba(var(--shadow),0.35),inset 0 -8px 10px -8px rgba(var(--shadow),0.35),0 1px 0 rgba(var(--shadow),0.08);font-variant-numeric:tabular-nums;} .ds-live{color:var(--green);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Handmade Mixtape",
+    "overview": "The whole site is a cassette Rohit made for Silve, labelled in pastels. Every section is a track that plays in order, each on its own soft ground with a deeper pastel spine written in marker down its left edge. The page opens on track 01, the ASCII lilies, with the dedication sticker already on its way in. The bottom of the screen is the tape's label strip, and it is a working tape deck from the first screen. Nothing is a web template: depth comes from cream paper objects (a label sticker, a coupon ticket, scratch cards, photo prints) laid on the ground at slight angles, and structure comes from the J-card's own folds and creases.\n\nThe page is quiet and dense with her content: ASCII lilies Rohit coded himself, their photos, their songs, a letter typed out in front of her. The interface recedes into the tape's own furniture. Three voices carry all text: typed liner notes, marker handwriting, and printed J-card capitals, all in plum ink. Bengali sits inside all three as a first-class script.\n\nThe world refuses the generic love page: no floating hearts, no gradient washes, no rows of equal rounded cards. Its softness comes from flat pastel grounds, never from blends.",
+    "keyCharacteristics": [
+      "Every track has its own flat pastel ground and a deeper spine of the same hue: lavender, mint, butter, sky, peach, blush, lilac.",
+      "A full-height spine at the left edge of every track, sticky while the track scrolls.",
+      "A fixed cream label strip (the deck) with a soft periwinkle top edge, carrying the side, the player and a printed counter.",
+      "Square corners everywhere. Paper objects tilt between -2.5 and 1.5 degrees instead of rounding.",
+      "Plum ink for all type; rose for marker; periwinkle for printing; leaf green only for what is live.",
+      "Three type voices: typed (Special Elite), marker (Rock Salt), printed (Archivo Narrow bold caps)."
+    ],
+    "rules": [
+      {
+        "name": "The One Ground Per Track Rule",
+        "body": "A track takes exactly one pastel pair, ground and spine, through its tone. Grounds are flat; no track blends into the next.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plum Ink Rule",
+        "body": "Every ground and every paper takes the same plum ink. Colour never changes the text colour; only the voice changes it (marker is rose, printing on the ticket and deck is periwinkle).",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Is Live Rule",
+        "body": "Leaf green marks something happening now (a ticking value, the focused control). It never decorates a static element.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Every piece of text is typed, marker or printed. Printed is always bold uppercase Archivo Narrow; marker is always Rock Salt; everything else is typed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bengali Is Native Rule",
+        "body": "Hind Siliguri sits second in every font stack so Bengali runs render with proper ligatures inside any voice. Mark Bengali passages with `lang=\"bn\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Only Rule",
+        "body": "Shadows belong to paper objects that sit on the ground (sticker, ticket, stamp, scratch card, photo print). Buttons, the deck and spines never cast shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Plum Shadow Rule",
+        "body": "Shadows and creases are tinted plum, never black, so they sit softly on every pastel.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** make every new section a track with a spine and its own pastel pair, ground and deeper spine of the same hue.",
+      "**Do** write headings in printed bold caps, finishing with a rose marker phrase when the line wants a hand-written voice.",
+      "**Do** set all type in plum ink, marker in Rose Marker, and printed ticket and deck furniture in periwinkle.",
+      "**Do** keep corners square and give paper objects a small rotation (within plus or minus 2.5deg) and a soft long plum shadow.",
+      "**Do** reserve leaf green for live values and the focus ring.",
+      "**Do** deepen any colour drawn on a pastel ground until it reads, keeping its hue.",
+      "**Do** include Hind Siliguri in every stack and mark Bengali with `lang=\"bn\"`.",
+      "**Do** honour reduced motion: reels, stickers, flips and typing all settle immediately."
+    ],
+    "donts": [
+      "**Don't** use gradient washes, floating hearts, or rows of equal rounded cards.",
+      "**Don't** round corners on buttons, panels or paper.",
+      "**Don't** add dividers that are not J-card folds, ticket rules or tracklist rules.",
+      "**Don't** set marker text below line-height 1.4.",
+      "**Don't** put shadows on buttons, the deck or spines, and don't use black in a shadow.",
+      "**Don't** use green as decoration."
+    ]
+  }
+}

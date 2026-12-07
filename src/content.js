@@ -30,8 +30,8 @@
  * - Bengali text is fully supported in letter paragraphs
  * - Use \n for line breaks in longer text if needed
  * 
- * @version 2.0.0
- * @date February 2026
+ * @version 3.0.0
+ * @date December 2026
  */
 
 // All text content for the Valentine's website
@@ -44,11 +44,6 @@ export const content = {
 
   hero: {
     tagline: "For You, My Misti Doi",
-    heading: {
-      line1: "Happy",
-      line2: "Valentine's", 
-      line3: "Day, Love",
-    },
     description:
       "I created this digital space just to remind you how much you mean to me.",
   },
@@ -78,7 +73,7 @@ export const content = {
       subtitle: "24/7 Support",
     },
     footer: "VALID FOREVER • NO EXPIRY",
-    footerNote: "Must be claimed with love 😊",
+    footerNote: "Must be claimed with love",
   },
 
   photos: {
@@ -111,7 +106,7 @@ export const content = {
     inputLabel: "Write your wish",
     buttonText: "Drop in the Jar",
     buttonLoading: "Saving...",
-    noWishes: "No wishes yet — add the first one ✨",
+    noWishes: "No wishes yet. Add the first one.",
     loading: "Loading wishes...",
     jarLabel: "Jar of Dreams",
   },
@@ -150,27 +145,34 @@ export const content = {
     paragraphs: [
       "\"Hey, I like you.\"",
       "\"I like you too, I wanna know so much about you.\"",
-      "Our journey definitely didn't start with just those words, but they removed the last barrier between us. From that moment on, we could finally be whatever we wanted to be. And somewhere along the way, \"I like you\" quietly turned into ভালো লাগার সেই সহজ মুহূর্তগুলো কখন যে গভীর ভালোবাসায় মিশে গেল, টেরও পাইনি।",
+      "Our journey definitely didn't start with just those words, but they removed the last barrier between us. From that moment on, we could finally be whatever we wanted to be. And somewhere along the way, 'I like you' quietly turned into ভালো লাগার সেই সহজ মুহূর্তগুলো কখন যে গভীর ভালোবাসায় মিশে গেল, টেরও পাইনি।",
       "From those first texts and photos to voice notes, long calls, and finally our confessions, we have come so far yet grown so close. Every little step brought us nearer, and now I can truly say, তুমি এখন আমার সেই ঠিকানা, যেখানে আমি বারবার ফিরে আসতে চাই। You mean so much to me.",
       "I built this entire website just for you because a regular card wouldn't cut it. Every day with you feels like a new adventure. From the small moments we share to the big dreams we chase, you make everything brighter. তোমার উপস্থিতিতেই আমার পৃথিবীটা পূর্ণতা পায়।",
       "I am so incredibly grateful for you. You gave me everything I ever wanted and dreamt of. You make me feel things I never thought I could feel, and you make me do things I never thought I would do. Thank you for choosing me and accepting me for exactly who I am. আমার সব অপূর্ণতা নিয়ে আমাকে আপন করে নেওয়ার জন্য কৃতজ্ঞ।",
-      "They say, \"Don't accept your lover as they are; instead, gradually change them to their best possible form.\" You have truly made the best out of me, and I am so thankful for that growth. With you, I feel like a better version of myself. তোমার ছোঁয়ায় আমার অগোছালো জীবনটাও একটা সুন্দর গল্প মনে হয়।",
-      "I love your smile. You are my favorite notification and my favorite person. হাজারো ভিড়েও আমার চোখ শুধু তোমাকেই খোঁজে। Here's to us, to more memories, and to forever",
+      "They say, 'Don't accept your lover as they are; instead, gradually change them to their best possible form.' You have truly made the best out of me, and I am so thankful for that growth. With you, I feel like a better version of myself. তোমার ছোঁয়ায় আমার অগোছালো জীবনটাও একটা সুন্দর গল্প মনে হয়।",
+      "I love your smile. You are my favorite notification and my favorite person. হাজারো ভিড়েও আমার চোখ শুধু তোমাকেই খোঁজে। Here's to us, to more memories, and to forever.",
     ],
     closing: "With all my love,",
     signature: "Rohit",
     date: "February 14, 2026",
   },
 
+  timer: {
+    heading: "I Have Known You For",
+    since: "since 25 May 2025",
+  },
+
   footer: {
-    heading: "Happy Valentine's Day",
-    credits: "Made with ❤️ and code",
+    heading: "End of the tape",
+    note: "Rewind it whenever you miss me.",
+    rewind: "Rewind",
+    credits: "Made by hand, with love and code",
   },
 
   music: {
     songs: [
-      { name: "The 1975;About You", url: "/music/The 1975-About You.mp3", cover: "/music/The 1975-About You.jpg" },
       { name: "Cigarettes After Sex;Tejano Blue", url: "/music/Cigarettes After Sex-Tejano Blue.mp3", cover: "/music/Cigarettes After Sex-Tejano Blue.jpg" },
+      { name: "The 1975;About You", url: "/music/The 1975-About You.mp3", cover: "/music/The 1975-About You.jpg" },
       { name: "Taylor Swift;Daylight", url: "/music/Taylor Swift-Daylight.mp3", cover: "/music/Taylor Swift-Daylight.jpg" },
       { name: "Cigarettes After Sex;Sunsetz", url: "/music/Cigarettes After Sex-Sunsetz.mp3", cover: "/music/Cigarettes After Sex-Sunsetz.jpg" },
     ],
